@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="บัญชีสิ้นเดือน">
+    <meta name="theme-color" content="#0F172A">
+    <title>สมุดบัญชีส่วนตัว - ตัดรอบสิ้นเดือนอัตโนมัติ</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Prompt & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                        num: ['Inter', 'Prompt', 'sans-serif']
+                    },
+                    colors: {
+                        cream: '#FFFDF7',
+                        brandGreen: '#16A34A',
+                        brandGreenHover: '#15803D',
+                        navyDark: '#0F172A',
+                        slateCard: '#1E293B',
+                        surfaceBg: '#F4F5F7'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ปรับแต่งพื้นฐานสำหรับ Mobile-First และ Safari iOS */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #E2E8F0;
+            font-family: 'Prompt', sans-serif;
+            color: #0F172A;
+            margin: 0;
+            padding: 0;
+            overscroll-behavior-y: none;
+        }
+        .app-shell {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100dvh;
+            background-color: #F4F5F7;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 25px rgba(15, 23, 42, 0.08);
+        }
+        /* พื้นหลังช่องกรอกข้อมูลสีครีมอ่อนตามที่กำหนด */
+        .input-cream {
+            background-color: #FFFDF7 !important;
+            border: 1.5px solid #CBD5E1;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .input-cream:focus {
+            outline: none;
+            border-color: #16A34A;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+        }
+        /* ซ่อน Scrollbar แนวนอนแต่ยังเลื่อนได้ */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* รองรับ Safe Area ของ iPhone */
+        .pb-safe {
+            padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+        }
+        .pt-safe {
+            padding-top: calc(0.75rem + env(safe-area-inset-top));
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-shell" id="app">
+    <!-- ==================== HEADER & CYCLE SELECTOR ==================== -->
+    <header class="bg-navyDark text-white px-4 pt-safe pb-4 rounded-b-3xl sticky top-0 z-30">
+        <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-brandGreen flex items-center justify-center text-white">
+                    <i class="ph-bold ph-wallet text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-base font-semibold leading-tight tracking-tight">บัญชีตัดรอบสิ้นเดือน</h1>
+                    <p class="text-[11px] text-slate-400" id="headerSubtitle">เงินเดือนเข้า & หักรายจ่ายฟิคอัตโนมัติ</p>
+                </div>
+            </div>
+            
+            <!-- ปุ่มตัดรอบเดือนใหม่ / เริ่มรอบถัดไป -->
+            <button onclick="openRolloverModal()" class="flex items-center gap-1.5 bg-slateCard hover:bg-slate-700 active:scale-95 text-emerald-400 border border-slate-700 px-3 py-2 rounded-xl text-xs font-medium transition">
+                <i class="ph-bold ph-arrows-clockwise text-sm"></i>
+                <span>ตัดรอบเดือน</span>
+            </button>
+        </div>
+
+        <!-- แถบเลือกดูรอบเดือน (Cycle Navigator) -->
+        <div class="bg-slateCard rounded-2xl p-1.5 flex items-center justify-between border border-slate-700/80">
+            <button onclick="changeCycle(-1)" class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-300 hover:bg-slate-700 active:scale-95 transition" aria-label="รอบก่อนหน้า">
+                <i class="ph-bold ph-caret-left text-lg"></i>
+            </button>
+            
+            <div class="text-center flex-1 px-2" onclick="jumpToCurrentCycle()">
+                <div class="flex items-center justify-center gap-1.5">
+                    <span class="text-sm font-semibold text-white" id="cycleTitle">รอบเดือน พ.ย. 2569</span>
+                    <span id="cycleCurrentBadge" class="hidden text-[10px] bg-brandGreen text-white px-2 py-0.5 rounded-full font-medium">รอบปัจจุบัน</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-0.5" id="cycleDateRange">31 ต.ค. 2569 - 29 พ.ย. 2569</p>
+            </div>
+
+            <button onclick="changeCycle(1)" class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-300 hover:bg-slate-700 active:scale-95 transition" aria-label="รอบถัดไป">
+                <i class="ph-bold ph-caret-right text-lg"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1 px-4 pt-4 pb-28 overflow-y-auto" id="mainContent">
+        
+        <!-- ========== TAB 1: DASHBOARD (หน้าหลัก) ========== -->
+        <section id="tab-dashboard" class="space-y-4">
+            
+            <!-- การ์ดสรุปยอดเงินคงเหลือสุทธิ (Flat Solid Dark Card) -->
+            <div class="bg-navyDark text-white rounded-3xl p-5 border border-slate-800">
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs text-slate-400 font-medium">เงินคงเหลือสุทธิในรอบนี้</span>
+                    <span class="text-xs font-num font-medium px-2.5 py-0.5 rounded-full bg-slateCard text-slate-200" id="remainPercentBadge">คงเหลือ 0%</span>
+                </div>
+                
+                <div class="flex items-baseline gap-1.5 my-1">
+                    <span class="text-3xl font-bold font-num tracking-tight" id="netBalanceDisplay">฿0.00</span>
+                </div>
+
+                <!-- แถบ Progress Bar แสดงสัดส่วนเงินคงเหลือเทียบกับรายรับ -->
+                <div class="w-full h-3 bg-slateCard rounded-full overflow-hidden mt-3 mb-1.5 p-0.5">
+                    <div id="balanceProgressBar" class="h-full bg-brandGreen rounded-full transition-all duration-300" style="width: 0%;"></div>
+                </div>
+                <div class="flex justify-between text-[11px] text-slate-400">
+                    <span>ใช้ไปแล้ว <span id="spentRatioText" class="text-slate-200 font-num font-medium">0%</span></span>
+                    <span>งบรายรับรวม <span id="totalIncomeMini" class="text-slate-200 font-num font-medium">฿0</span></span>
+                </div>
+
+                <!-- สรุป 3 ช่อง: รายรับทั้งหมด | รายจ่ายฟิคประจำ | รายจ่ายทั่วไป -->
+                <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-800">
+                    <div class="bg-slateCard rounded-2xl p-2.5">
+                        <div class="flex items-center gap-1 text-[11px] text-emerald-400 mb-1">
+                            <i class="ph-bold ph-arrow-down-left"></i>
+                            <span>รายรับรวม</span>
+                        </div>
+                        <p class="text-sm font-bold font-num text-white truncate" id="summaryIncome">฿0</p>
+                    </div>
+                    <div class="bg-slateCard rounded-2xl p-2.5">
+                        <div class="flex items-center gap-1 text-[11px] text-amber-400 mb-1">
+                            <i class="ph-bold ph-lock-key"></i>
+                            <span>จ่ายฟิคประจำ</span>
+                        </div>
+                        <p class="text-sm font-bold font-num text-white truncate" id="summaryFixed">฿0</p>
+                    </div>
+                    <div class="bg-slateCard rounded-2xl p-2.5">
+                        <div class="flex items-center gap-1 text-[11px] text-rose-400 mb-1">
+                            <i class="ph-bold ph-shopping-bag"></i>
+                            <span>จ่ายทั่วไป</span>
+                        </div>
+                        <p class="text-sm font-bold font-num text-white truncate" id="summaryDaily">฿0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ปุ่มบันทึกรายวันแบบรวดเร็ว (+ รายรับ / - รายจ่าย) -->
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="openTransactionModal('expense')" class="bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white font-semibold py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 transition">
+                    <i class="ph-bold ph-minus-circle text-xl"></i>
+                    <span>บันทึกรายจ่าย</span>
+                </button>
+                <button onclick="openTransactionModal('income')" class="bg-brandGreen hover:bg-brandGreenHover active:scale-[0.98] text-white font-semibold py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 transition">
+                    <i class="ph-bold ph-plus-circle text-xl"></i>
+                    <span>บันทึกรายรับ</span>
+                </button>
+            </div>
+
+            <!-- ตัวกรองรายการเคลื่อนไหว -->
+            <div class="pt-1">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h2 class="text-sm font-bold text-slate-800">รายการเคลื่อนไหวในรอบนี้</h2>
+                    <span class="text-xs text-slate-500" id="txCountLabel">0 รายการ</span>
+                </div>
+
+                <!-- แถบ Filter Pill -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+                    <button onclick="setTxFilter('all')" id="filter-all" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-navyDark text-white whitespace-nowrap transition">ทั้งหมด</button>
+                    <button onclick="setTxFilter('auto')" id="filter-auto" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 whitespace-nowrap transition">อัตโนมัติ (สิ้นเดือน)</button>
+                    <button onclick="setTxFilter('manual')" id="filter-manual" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 whitespace-nowrap transition">จดเพิ่มเอง</button>
+                    <button onclick="setTxFilter('expense')" id="filter-expense" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 whitespace-nowrap transition">เฉพาะรายจ่าย</button>
+                </div>
+
+                <!-- รายการ Transactions List -->
+                <div id="transactionList" class="space-y-2.5 mt-1">
+                    <!-- Render ด้วย JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TAB 2: RECURRING SETTINGS (ตั้งค่ารายการอัตโนมัติ) ========== -->
+        <section id="tab-recurring" class="hidden space-y-4">
+            <div class="bg-white rounded-3xl p-4 border border-slate-200">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">ตั้งค่ารายการอัตโนมัติสิ้นเดือน</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">รายการเหล่านี้จะถูกสร้างให้อัตโนมัติทุกครั้งที่ขึ้นรอบเดือนใหม่</p>
+                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-emerald-50 text-brandGreen flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-calendar-check text-xl"></i>
+                    </div>
+                </div>
+
+                <!-- ตั้งค่ายอดเงินเดือนประจำ -->
+                <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 mb-3">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        <i class="ph-fill ph-money text-brandGreen mr-1"></i> เงินเดือนประจำ (เข้าทุกสิ้นเดือน)
+                    </label>
+                    <div class="flex gap-2">
+                        <div class="relative flex-1">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 font-num font-semibold">฿</span>
+                            <input type="number" id="salaryAmountInput" inputmode="decimal" placeholder="0.00" class="input-cream w-full pl-8 pr-3 py-2.5 rounded-xl text-base font-bold font-num text-slate-900">
+                        </div>
+                        <button onclick="saveSalarySetting()" class="bg-brandGreen hover:bg-brandGreenHover active:scale-95 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition shrink-0">
+                            บันทึก
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-200/70">
+                        <span class="text-xs text-slate-600">เปิดใช้งานเงินเดือนอัตโนมัติ</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="salaryActiveToggle" onchange="saveSalarySetting()" class="sr-only peer" checked>
+                            <div class="w-10 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brandGreen"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ปุ่มอัปเดตรายการประจำเข้ารอบปัจจุบันทันที -->
+                <button onclick="syncRecurringToCurrentCycle()" class="w-full bg-navyDark hover:bg-slate-800 active:scale-[0.99] text-white py-3 px-4 rounded-2xl text-xs font-semibold flex items-center justify-center gap-2 transition">
+                    <i class="ph-bold ph-arrows-merge text-base text-emerald-400"></i>
+                    <span>อัปเดตรายการประจำเข้ารอบปัจจุบันทันที</span>
+                </button>
+            </div>
+
+            <!-- รายจ่ายประจำที่ฟิคทุกเดือน (Fixed Expenses) -->
+            <div class="bg-white rounded-3xl p-4 border border-slate-200">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">รายจ่ายฟิคทุกเดือน (หักอัตโนมัติ)</h3>
+                        <p class="text-[11px] text-slate-500">รวมยอดที่เปิดใช้งาน: <span id="totalFixedConfigDisplay" class="font-bold font-num text-amber-600">฿0</span> / เดือน</p>
+                    </div>
+                    <button onclick="openRecurringExpenseModal()" class="bg-brandGreen hover:bg-brandGreenHover active:scale-95 text-white px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1 transition">
+                        <i class="ph-bold ph-plus"></i>
+                        <span>เพิ่มรายการฟิค</span>
+                    </button>
+                </div>
+
+                <div id="recurringExpensesList" class="space-y-2.5">
+                    <!-- Render ด้วย JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TAB 3: DATA & BACKUP (สำรองข้อมูล & สรุป) ========== -->
+        <section id="tab-backup" class="hidden space-y-4">
+            <!-- สรุปภาพรวมรอบเดือน -->
+            <div class="bg-white rounded-3xl p-4 border border-slate-200">
+                <h2 class="text-base font-bold text-slate-900 mb-1">สัดส่วนรายจ่ายในรอบนี้</h2>
+                <p class="text-xs text-slate-500 mb-4" id="reportCycleLabel">รอบเดือนปัจจุบัน</p>
+                
+                <div id="categoryBreakdownList" class="space-y-3">
+                    <!-- Render ด้วย JS -->
+                </div>
+            </div>
+
+            <!-- จัดการข้อมูล LocalStorage / Export / Import -->
+            <div class="bg-white rounded-3xl p-4 border border-slate-200 space-y-3">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">สำรองข้อมูลและส่งออกไฟล์</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">ข้อมูลทั้งหมดถูกบันทึกอัตโนมัติในเครื่องของคุณ (ใช้งานออฟไลน์ได้)</p>
+                </div>
+
+                <button onclick="exportCSV()" class="w-full bg-brandGreen hover:bg-brandGreenHover active:scale-[0.98] text-white font-semibold py-3 px-4 rounded-2xl text-sm flex items-center justify-center gap-2 transition">
+                    <i class="ph-bold ph-file-xls text-lg"></i>
+                    <span>ส่งออกสรุปรายการเป็น Excel (.CSV)</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="exportJSON()" class="bg-navyDark hover:bg-slate-800 active:scale-[0.98] text-white font-medium py-3 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5 transition">
+                        <i class="ph-bold ph-download-simple text-base"></i>
+                        <span>สำรองข้อมูล (.JSON)</span>
+                    </button>
+                    
+                    <label class="bg-cream hover:bg-amber-50 active:scale-[0.98] text-slate-800 border border-slate-300 font-medium py-3 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5 cursor-pointer transition">
+                        <i class="ph-bold ph-upload-simple text-base text-brandGreen"></i>
+                        <span>นำเข้าไฟล์ (.JSON)</span>
+                        <input type="file" id="importJsonInput" accept=".json" onchange="importJSON(event)" class="hidden">
+                    </label>
+                </div>
+
+                <!-- คำแนะนำการเพิ่มลงหน้าจอหลักมือถือ -->
+                <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 mt-2">
+                    <div class="flex items-center gap-2 text-xs font-semibold text-slate-800 mb-1">
+                        <i class="ph-bold ph-device-mobile text-brandGreen text-base"></i>
+                        <span>วิธีเพิ่มเป็นแอปบนหน้าจอมือถือ</span>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        <strong>iPhone (Safari):</strong> กดปุ่มแชร์ <i class="ph-bold ph-export inline"></i> ด้านล่าง แล้วเลือก <strong>"เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)"</strong><br>
+                        <strong>Android (Chrome):</strong> กดเมนูจุด 3 จุดมุมขวาบน แล้วเลือก <strong>"เพิ่มลงในหน้าจอหลัก"</strong>
+                    </p>
+                </div>
+
+                <div class="pt-2 border-t border-slate-100">
+                    <button onclick="confirmResetAllData()" class="w-full text-rose-600 hover:bg-rose-50 py-2.5 rounded-xl text-xs font-medium transition">
+                        ล้างข้อมูลทั้งหมดและกลับไปค่าเริ่มต้น
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+    <nav class="bg-white border-t border-slate-200 px-3 pt-2 pb-safe fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto z-30">
+        <div class="grid grid-cols-3 gap-1">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-brandGreen bg-emerald-50/80 font-semibold transition">
+                <i class="ph-fill ph-house text-xl mb-0.5"></i>
+                <span class="text-[11px]">หน้าหลัก</span>
+            </button>
+            <button onclick="switchTab('recurring')" id="nav-recurring" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:bg-slate-50 font-medium transition">
+                <i class="ph-bold ph-calendar-plus text-xl mb-0.5"></i>
+                <span class="text-[11px]">รายการฟิคสิ้นเดือน</span>
+            </button>
+            <button onclick="switchTab('backup')" id="nav-backup" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:bg-slate-50 font-medium transition">
+                <i class="ph-bold ph-chart-pie-slice text-xl mb-0.5"></i>
+                <span class="text-[11px]">สรุป & สำรองข้อมูล</span>
+            </button>
+        </div>
+    </nav>
+</div>
+
+<!-- ==================== MODAL 1: ADD/EDIT TRANSACTION ==================== -->
+<div id="transactionModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 pb-safe animate-slide-up">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-bold text-slate-900" id="txModalTitle">บันทึกรายจ่าย</h3>
+            <button onclick="closeModal('transactionModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+                <i class="ph-bold ph-x"></i>
+            </button>
+        </div>
+
+        <form id="transactionForm" onsubmit="saveTransaction(event)" class="space-y-3.5">
+            <input type="hidden" id="txId">
+            
+            <!-- สลับประเภท รายจ่าย / รายรับ -->
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-2xl">
+                <button type="button" id="typeBtnExpense" onclick="setFormTxType('expense')" class="py-2 rounded-xl text-xs font-bold bg-rose-600 text-white transition">รายจ่าย (-)</button>
+                <button type="button" id="typeBtnIncome" onclick="setFormTxType('income')" class="py-2 rounded-xl text-xs font-bold text-slate-600 transition">รายรับ (+)</button>
+            </div>
+            <input type="hidden" id="txType" value="expense">
+
+            <!-- จำนวนเงิน -->
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">จำนวนเงิน (บาท)</label>
+                <div class="relative">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-num font-bold text-lg">฿</span>
+                    <input type="number" id="txAmount" step="0.01" min="0.01" inputmode="decimal" required placeholder="0.00" class="input-cream w-full pl-9 pr-4 py-3 rounded-2xl text-xl font-bold font-num text-slate-900">
+                </div>
+            </div>
+
+            <!-- ชื่อรายการ -->
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อรายการ</label>
+                <input type="text" id="txTitle" required placeholder="เช่น ข้าวกลางวัน, ค่าน้ำมัน, โบนัส" class="input-cream w-full px-3.5 py-2.5 rounded-2xl text-sm text-slate-900">
+            </div>
+
+            <!-- หมวดหมู่ & วันที่ -->
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">หมวดหมู่</label>
+                    <select id="txCategory" class="input-cream w-full px-3 py-2.5 rounded-2xl text-sm text-slate-900">
+                        <!-- เติมตัวเลือกด้วย JS -->
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่</label>
+                    <input type="date" id="txDate" required class="input-cream w-full px-3 py-2.5 rounded-2xl text-sm font-num text-slate-900">
+                </div>
+            </div>
+
+            <div class="pt-2">
+                <button type="submit" class="w-full bg-brandGreen hover:bg-brandGreenHover active:scale-[0.98] text-white font-bold py-3.5 rounded-2xl text-sm transition">
+                    บันทึกรายการ
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ==================== MODAL 2: ADD/EDIT RECURRING EXPENSE ==================== -->
+<div id="recurringModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 pb-safe">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-bold text-slate-900" id="recModalTitle">เพิ่มรายจ่ายฟิคทุกเดือน</h3>
+            <button onclick="closeModal('recurringModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+                <i class="ph-bold ph-x"></i>
+            </button>
+        </div>
+
+        <form id="recurringForm" onsubmit="saveRecurringExpense(event)" class="space-y-3.5">
+            <input type="hidden" id="recId">
+            
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อรายจ่ายประจำ</label>
+                <input type="text" id="recTitle" required placeholder="เช่น ค่าผ่อนบ้าน / ค่าเช่า, ค่าเน็ตบ้าน" class="input-cream w-full px-3.5 py-2.5 rounded-2xl text-sm text-slate-900">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">ยอดเงินที่หัก (บาท)</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 font-num font-bold">฿</span>
+                        <input type="number" id="recAmount" step="0.01" min="0.01" inputmode="decimal" required placeholder="0.00" class="input-cream w-full pl-8 pr-3 py-2.5 rounded-2xl text-base font-bold font-num text-slate-900">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">หมวดหมู่</label>
+                    <select id="recCategory" class="input-cream w-full px-3 py-2.5 rounded-2xl text-sm text-slate-900">
+                        <option value="บิล/สาธารณูปโภค">บิล/สาธารณูปโภค</option>
+                        <option value="ที่อยู่อาศัย">ที่อยู่อาศัย</option>
+                        <option value="เดินทาง">เดินทาง</option>
+                        <option value="สุขภาพ">สุขภาพ</option>
+                        <option value="อื่นๆ">อื่นๆ</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="pt-2">
+                <button type="submit" class="w-full bg-brandGreen hover:bg-brandGreenHover active:scale-[0.98] text-white font-bold py-3.5 rounded-2xl text-sm transition">
+                    บันทึกรายการฟิคประจำ
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ==================== MODAL 3: ROLLOVER / NEW CYCLE ==================== -->
+<div id="rolloverModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[420px] rounded-3xl p-5">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-brandGreen flex items-center justify-center mb-3">
+            <i class="ph-bold ph-arrows-clockwise text-2xl"></i>
+        </div>
+        <h3 class="text-base font-bold text-slate-900 mb-1">ตัดรอบเดือนใหม่ / เริ่มรอบถัดไป</h3>
+        <p class="text-xs text-slate-600 leading-relaxed mb-4" id="rolloverDescText">
+            ระบบจะสร้างรอบบัญชีถัดไป พร้อมบันทึก <strong>เงินเดือน</strong> และหัก <strong>รายจ่ายฟิคทุกเดือน</strong> ให้อัตโนมัติทันทีโดยไม่ซ้ำซ้อน
+        </p>
+        
+        <div class="bg-cream border border-slate-200 rounded-2xl p-3 mb-4 space-y-1.5 text-xs">
+            <div class="flex justify-between">
+                <span class="text-slate-500">รอบที่จะสร้างใหม่:</span>
+                <span class="font-bold text-slate-900" id="nextCyclePreviewName">-</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-slate-500">รายรับเงินเดือนอัตโนมัติ:</span>
+                <span class="font-bold font-num text-brandGreen" id="nextCyclePreviewSalary">+฿0</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-slate-500">หักรายจ่ายฟิคอัตโนมัติ:</span>
+                <span class="font-bold font-num text-amber-600" id="nextCyclePreviewFixed">-฿0</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="closeModal('rolloverModal')" class="py-3 rounded-2xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                ยกเลิก
+            </button>
+            <button onclick="executeManualRollover()" class="py-3 rounded-2xl text-xs font-bold bg-brandGreen hover:bg-brandGreenHover text-white transition">
+                ยืนยันเริ่มรอบใหม่
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== TOAST NOTIFICATION ==================== -->
+<div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-navyDark text-white px-4 py-2.5 rounded-2xl text-xs font-medium shadow-lg border border-slate-700 flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-200">
+    <i class="ph-fill ph-check-circle text-brandGreen text-base"></i>
+    <span id="toastMessage">บันทึกเรียบร้อยแล้ว</span>
+</div>
+
+<script>
+/**
+ * ============================================================================
+ * ระบบจัดการบัญชีส่วนตัวตัดรอบสิ้นเดือนอัตโนมัติ (End-of-Month Cycle Tracker)
+ * ============================================================================
+ * หลักการคำนวณรอบเดือน:
+ * - เงินเดือนเข้าทุกวันสิ้นเดือน (เช่น 31 ต.ค. 2569) เพื่อใช้จ่ายสำหรับ "รอบเดือน พ.ย. 2569"
+ * - ดังนั้น รอบเดือน YYYY-MM จะเริ่มตั้งแต่วันสิ้นเดือนของเดือนก่อนหน้า จนถึง 1 วันก่อนสิ้นเดือนของเดือนนั้น
+ *   ตัวอย่าง: รอบ "2026-11" (พ.ย. 2569) = 31 ต.ค. 2569 ถึง 29 พ.ย. 2569
+ *   ตัวอย่าง: รอบ "2026-12" (ธ.ค. 2569) = 30 พ.ย. 2569 ถึง 30 ธ.ค. 2569
+ */
+
+const STORAGE_KEY = 'eom_budget_app_v1';
+
+const THAI_MONTHS_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const THAI_MONTHS_FULL = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+
+const EXPENSE_CATEGORIES = ['อาหาร', 'เดินทาง', 'ช้อปปิ้ง', 'บิล/สาธารณูปโภค', 'ที่อยู่อาศัย', 'สุขภาพ', 'อื่นๆ'];
+const INCOME_CATEGORIES = ['เงินเดือน', 'โบนัส/ค่าล่วงเวลา', 'รายได้เสริม', 'อื่นๆ'];
+
+const CATEGORY_ICONS = {
+    'เงินเดือน': 'ph-money',
+    'โบนัส/ค่าล่วงเวลา': 'ph-sparkle',
+    'รายได้เสริม': 'ph-coins',
+    'อาหาร': 'ph-fork-knife',
+    'เดินทาง': 'ph-car',
+    'ช้อปปิ้ง': 'ph-shopping-bag',
+    'บิล/สาธารณูปโภค': 'ph-wifi-high',
+    'ที่อยู่อาศัย': 'ph-house-line',
+    'สุขภาพ': 'ph-heartbeat',
+    'อื่นๆ': 'ph-dots-three-circle'
+};
+
+// สถานะหลักของแอปพลิเคชัน
+let appState = {
+    settings: {
+        salaryAmount: 35000,
+        salaryActive: true,
+        recurringExpenses: [
+            { id: 'rec_house', title: 'ค่าบ้าน / ผ่อนคอนโด', amount: 10500, category: 'ที่อยู่อาศัย', active: true },
+            { id: 'rec_net', title: 'ค่าเน็ตบ้าน & มือถือ', amount: 899, category: 'บิล/สาธารณูปโภค', active: true },
+            { id: 'rec_utility', title: 'ค่าน้ำ-ค่าไฟขั้นต่ำ', amount: 1500, category: 'บิล/สาธารณูปโภค', active: true }
+        ]
+    },
+    cycles: {}, // เก็บข้อมูลแต่ละรอบ เช่น { "2026-12": { generatedAutoIds: [...], transactions: [...] } }
+    selectedCycleKey: ''
+};
+
+let currentFilter = 'all';
+
+// ==================== UTILITY FUNCTIONS (วันที่ & รอบบัญชี) ====================
+
+// หาวันสุดท้ายของเดือน (monthIndex: 0-11)
+function getLastDayOfMonth(year, monthIndex) {
+    return new Date(year, monthIndex + 1, 0);
+}
+
+// แปลง Date เป็นรูปแบบ YYYY-MM-DD (Local Time)
+function toISODateString(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+}
+
+// คำนวณว่า ณ วันที่กำหนด ตรงกับรอบบัญชีเดือนไหน (YYYY-MM)
+// กฎ: ถ้าวันที่ >= วันสิ้นเดือนของเดือนปัจจุบัน แสดงว่าเงินเดือนรอบถัดไปเข้าแล้ว -> เป็นรอบของเดือนถัดไป
+function getCycleKeyForDate(dateObj = new Date()) {
+    const y = dateObj.getFullYear();
+    const m = dateObj.getMonth();
+    const d = dateObj.getDate();
+    const lastDayCurrentMonth = getLastDayOfMonth(y, m).getDate();
+
+    if (d >= lastDayCurrentMonth) {
+        // วันสิ้นเดือนพอดี -> เริ่มรอบเดือนถัดไป
+        const nextMonthDate = new Date(y, m + 1, 1);
+        return `${nextMonthDate.getFullYear()}-${String(nextMonthDate.getMonth() + 1).padStart(2, '0')}`;
+    } else {
+        return `${y}-${String(m + 1).padStart(2, '0')}`;
+    }
+}
+
+// ขยับ Cycle Key ไปข้างหน้าหรือย้อนหลัง (offset เช่น -1, +1)
+function shiftCycleKey(cycleKey, offset) {
+    const [y, m] = cycleKey.split('-').map(Number);
+    const d = new Date(y, (m - 1) + offset, 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+
+// ดึงรายละเอียดช่วงวันที่และชื่อภาษาไทยของรอบบัญชี
+function getCycleInfo(cycleKey) {
+    const [y, m] = cycleKey.split('-').map(Number);
+    const monthIdx = m - 1;
+    
+    // วันเริ่มต้นรอบ = วันสิ้นเดือนของเดือนก่อนหน้า
+    const startDate = getLastDayOfMonth(y, monthIdx - 1);
+    // วันสิ้นสุดรอบ = 1 วันก่อนวันสิ้นเดือนของเดือนนี้
+    const endOfThisMonth = getLastDayOfMonth(y, monthIdx);
+    const endDate = new Date(y, monthIdx, endOfThisMonth.getDate() - 1);
+
+    const thaiYear = y + 543;
+    const title = `รอบเดือน ${THAI_MONTHS_SHORT[monthIdx]} ${thaiYear}`;
+    const fullTitle = `รอบเดือน${THAI_MONTHS_FULL[monthIdx]} ${thaiYear}`;
+    
+    const startStr = `${startDate.getDate()} ${THAI_MONTHS_SHORT[startDate.getMonth()]} ${startDate.getFullYear() + 543}`;
+    const endStr = `${endDate.getDate()} ${THAI_MONTHS_SHORT[endDate.getMonth()]} ${endDate.getFullYear() + 543}`;
+
+    return {
+        key: cycleKey,
+        title,
+        fullTitle,
+        rangeText: `${startStr} – ${endStr}`,
+        startDate,
+        endDate,
+        startISO: toISODateString(startDate),
+        endISO: toISODateString(endDate)
+    };
+}
+
+function formatThaiDateShort(isoDateStr) {
+    if (!isoDateStr) return '';
+    const [y, m, d] = isoDateStr.split('-').map(Number);
+    return `${d} ${THAI_MONTHS_SHORT[m - 1]} ${y + 543}`;
+}
+
+function formatCurrency(num) {
+    const val = Number(num) || 0;
+    return '฿' + val.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+}
+
+function formatCurrencyExact(num) {
+    const val = Number(num) || 0;
+    return '฿' + val.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// ==================== CORE ROLLOVER & AUTO-GENERATION ====================
+
+/**
+ * ตรวจสอบและสร้างรายการอัตโนมัติ (เงินเดือน + รายจ่ายฟิคประจำ) เข้าสู่รอบที่ระบุโดยไม่ซ้ำซ้อน
+ */
+function ensureCycleInitialized(cycleKey, forceUpdateExistingAuto = false) {
+    const info = getCycleInfo(cycleKey);
+    if (!appState.cycles[cycleKey]) {
+        appState.cycles[cycleKey] = {
+            createdAt: new Date().toISOString(),
+            transactions: []
+        };
+    }
+
+    const cycleData = appState.cycles[cycleKey];
+    const autoDate = info.startISO; // วันที่เงินเดือนเข้าและหักรายการอัตโนมัติ (วันสิ้นเดือนเริ่มต้นรอบ)
+
+    // 1. จัดการรายการเงินเดือนอัตโนมัติ (autoKey = 'auto_salary')
+    const existingSalaryIdx = cycleData.transactions.findIndex(t => t.autoKey === 'auto_salary');
+    if (appState.settings.salaryActive && appState.settings.salaryAmount > 0) {
+        if (existingSalaryIdx === -1) {
+            cycleData.transactions.unshift({
+                id: 'tx_' + Date.now() + '_sal',
+                autoKey: 'auto_salary',
+                isAuto: true,
+                type: 'income',
+                title: 'เงินเดือนประจำเดือน',
+                amount: Number(appState.settings.salaryAmount),
+                category: 'เงินเดือน',
+                date: autoDate
+            });
+        } else if (forceUpdateExistingAuto) {
+            cycleData.transactions[existingSalaryIdx].amount = Number(appState.settings.salaryAmount);
+        }
+    } else if (forceUpdateExistingAuto && existingSalaryIdx !== -1) {
+        // หากปิดการใช้งานเงินเดือนและสั่งอัปเดตรอบปัจจุบัน ให้ลบรายการเงินเดือนอัตโนมัติออก
+        cycleData.transactions.splice(existingSalaryIdx, 1);
+    }
+
+    // 2. จัดการรายจ่ายฟิคทุกเดือน (Fixed Expenses)
+    const activeRecurringIds = new Set();
+    appState.settings.recurringExpenses.forEach((rec, index) => {
+        const autoKey = `auto_rec_${rec.id}`;
+        const existingIdx = cycleData.transactions.findIndex(t => t.autoKey === autoKey);
+
+        if (rec.active && rec.amount > 0) {
+            activeRecurringIds.add(autoKey);
+            if (existingIdx === -1) {
+                cycleData.transactions.push({
+                    id: 'tx_' + Date.now() + '_' + index + '_' + Math.random().toString(36).substr(2, 4),
+                    autoKey: autoKey,
+                    isAuto: true,
+                    isFixed: true,
+                    type: 'expense',
+                    title: rec.title,
+                    amount: Number(rec.amount),
+                    category: rec.category,
+                    date: autoDate
+                });
+            } else if (forceUpdateExistingAuto) {
+                cycleData.transactions[existingIdx].title = rec.title;
+                cycleData.transactions[existingIdx].amount = Number(rec.amount);
+                cycleData.transactions[existingIdx].category = rec.category;
+            }
+        } else if (forceUpdateExistingAuto && existingIdx !== -1) {
+            cycleData.transactions.splice(existingIdx, 1);
+        }
+    });
+
+    // กรณีสั่ง Force Update ให้ลบรายการอัตโนมัติที่ถูกลบออกจาก Settings ไปแล้วด้วย
+    if (forceUpdateExistingAuto) {
+        cycleData.transactions = cycleData.transactions.filter(t => {
+            if (!t.isAuto || t.autoKey === 'auto_salary') return true;
+            return activeRecurringIds.has(t.autoKey);
+        });
+    }
+}
+
+// โหลดข้อมูลเริ่มต้นและตรวจสอบรอบปัจจุบันอัตโนมัติ
+function initApp() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    const realCurrentCycleKey = getCycleKeyForDate(new Date());
+
+    if (saved) {
+        try {
+            const parsed = JSON.parse(saved);
+            appState = { ...appState, ...parsed };
+        } catch (e) {
+            console.error('Error parsing saved state:', e);
+        }
+    } else {
+        // สร้างข้อมูลตัวอย่างเริ่มต้นในรอบปัจจุบันให้ผู้ใช้เห็นภาพทันที
+        appState.selectedCycleKey = realCurrentCycleKey;
+        ensureCycleInitialized(realCurrentCycleKey);
+        
+        const info = getCycleInfo(realCurrentCycleKey);
+        // เพิ่มตัวอย่างรายการรายวัน 2 รายการ
+        appState.cycles[realCurrentCycleKey].transactions.push(
+            {
+                id: 'tx_sample_1',
+                isAuto: false,
+                type: 'expense',
+                title: 'ซื้อของเข้าตู้เย็น & กาแฟ',
+                amount: 420,
+                category: 'อาหาร',
+                date: info.startISO
+            },
+            {
+                id: 'tx_sample_2',
+                isAuto: false,
+                type: 'expense',
+                title: 'เติมน้ำมันรถ',
+                amount: 800,
+                category: 'เดินทาง',
+                date: info.startISO
+            }
+        );
+        saveState();
+    }
+
+    // ตรวจสอบอัตโนมัติ: เมื่อถึงวันสิ้นเดือนและขึ้นรอบใหม่ ระบบจะสร้างรายการอัตโนมัติให้อัตโนมัติทันที
+    if (!appState.cycles[realCurrentCycleKey]) {
+        ensureCycleInitialized(realCurrentCycleKey);
+        appState.selectedCycleKey = realCurrentCycleKey;
+        saveState();
+        showToast(`ตัดรอบอัตโนมัติเข้าสู่ ${getCycleInfo(realCurrentCycleKey).title} แล้ว`);
+    }
+
+    if (!appState.selectedCycleKey || !appState.cycles[appState.selectedCycleKey]) {
+        appState.selectedCycleKey = realCurrentCycleKey;
+        ensureCycleInitialized(realCurrentCycleKey);
+        saveState();
+    }
+
+    renderAll();
+}
+
+function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+}
+
+// ==================== NAVIGATION & CYCLE CONTROLS ====================
+
+function changeCycle(offset) {
+    const targetKey = shiftCycleKey(appState.selectedCycleKey, offset);
+    // หากเลื่อนไปดูรอบเดือนนั้นและยังไม่เคยสร้าง ให้สร้างรายการอัตโนมัติเตรียมไว้ให้ทันที
+    if (!appState.cycles[targetKey]) {
+        ensureCycleInitialized(targetKey);
+        saveState();
+    }
+    appState.selectedCycleKey = targetKey;
+    renderAll();
+}
+
+function jumpToCurrentCycle() {
+    const realCurrent = getCycleKeyForDate(new Date());
+    if (appState.selectedCycleKey !== realCurrent) {
+        ensureCycleInitialized(realCurrent);
+        appState.selectedCycleKey = realCurrent;
+        saveState();
+        renderAll();
+        showToast('กลับมาที่รอบเดือนปัจจุบันแล้ว');
+    }
+}
+
+function switchTab(tabName) {
+    ['dashboard', 'recurring', 'backup'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const navBtn = document.getElementById(`nav-${t}`);
+        navBtn.classList.remove('text-brandGreen', 'bg-emerald-50/80', 'font-semibold');
+        navBtn.classList.add('text-slate-500', 'font-medium');
+    });
+
+    document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+    const activeNav = document.getElementById(`nav-${tabName}`);
+    activeNav.classList.remove('text-slate-500', 'font-medium');
+    activeNav.classList.add('text-brandGreen', 'bg-emerald-50/80', 'font-semibold');
+
+    if (tabName === 'recurring') renderRecurringSettings();
+    if (tabName === 'backup') renderCategoryBreakdown();
+}
+
+// ==================== RENDERING FUNCTIONS ====================
+
+function renderAll() {
+    renderHeaderCycle();
+    renderDashboard();
+    renderRecurringSettings();
+    renderCategoryBreakdown();
+}
+
+function renderHeaderCycle() {
+    const info = getCycleInfo(appState.selectedCycleKey);
+    const realCurrent = getCycleKeyForDate(new Date());
+    
+    document.getElementById('cycleTitle').textContent = info.title;
+    document.getElementById('cycleDateRange').textContent = info.rangeText;
+    
+    const badge = document.getElementById('cycleCurrentBadge');
+    if (appState.selectedCycleKey === realCurrent) {
+        badge.classList.remove('hidden');
+    } else {
+        badge.classList.add('hidden');
+    }
+}
+
+function renderDashboard() {
+    const cycleData = appState.cycles[appState.selectedCycleKey] || { transactions: [] };
+    const txs = cycleData.transactions;
+
+    let totalIncome = 0;
+    let totalFixedExpense = 0;
+    let totalDailyExpense = 0;
+
+    txs.forEach(t => {
+        const amt = Number(t.amount) || 0;
+        if (t.type === 'income') {
+            totalIncome += amt;
+        } else {
+            if (t.isAuto || t.isFixed) {
+                totalFixedExpense += amt;
+            } else {
+                totalDailyExpense += amt;
+            }
+        }
+    });
+
+    const totalExpense = totalFixedExpense + totalDailyExpense;
+    const netBalance = totalIncome - totalExpense;
+
+    // อัปเดตตัวเลขการ์ดสรุป
+    const netEl = document.getElementById('netBalanceDisplay');
+    netEl.textContent = formatCurrencyExact(netBalance);
+    netEl.className = `text-3xl font-bold font-num tracking-tight ${netBalance < 0 ? 'text-rose-400' : 'text-white'}`;
+
+    document.getElementById('totalIncomeMini').textContent = formatCurrency(totalIncome);
+    document.getElementById('summaryIncome').textContent = formatCurrency(totalIncome);
+    document.getElementById('summaryFixed').textContent = formatCurrency(totalFixedExpense);
+    document.getElementById('summaryDaily').textContent = formatCurrency(totalDailyExpense);
+
+    // คำนวณ Progress Bar (สัดส่วนเงินคงเหลือเทียบกับรายรับ)
+    let remainPercent = 0;
+    let spentPercent = 0;
+    if (totalIncome > 0) {
+        remainPercent = Math.max(0, Math.min(100, Math.round((netBalance / totalIncome) * 100)));
+        spentPercent = Math.max(0, Math.round((totalExpense / totalIncome) * 100));
+    } else if (totalExpense > 0) {
+        spentPercent = 100;
+    }
+
+    document.getElementById('remainPercentBadge').textContent = `คงเหลือ ${remainPercent}%`;
+    document.getElementById('spentRatioText').textContent = `${spentPercent}%`;
+    
+    const bar = document.getElementById('balanceProgressBar');
+    bar.style.width = `${remainPercent}%`;
+    if (remainPercent <= 20) {
+        bar.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
+    } else if (remainPercent <= 45) {
+        bar.className = 'h-full bg-amber-400 rounded-full transition-all duration-300';
+    } else {
+        bar.className = 'h-full bg-brandGreen rounded-full transition-all duration-300';
+    }
+
+    renderTransactionList(txs);
+}
+
+function setTxFilter(filter) {
+    currentFilter = filter;
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = 'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 whitespace-nowrap transition';
+    });
+    const activeBtn = document.getElementById(`filter-${filter}`);
+    if (activeBtn) {
+        activeBtn.className = 'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-navyDark text-white whitespace-nowrap transition';
+    }
+    const cycleData = appState.cycles[appState.selectedCycleKey] || { transactions: [] };
+    renderTransactionList(cycleData.transactions);
+}
+
+function renderTransactionList(txs) {
+    const container = document.getElementById('transactionList');
+    
+    let filtered = [...txs];
+    if (currentFilter === 'auto') filtered = filtered.filter(t => t.isAuto);
+    if (currentFilter === 'manual') filtered = filtered.filter(t => !t.isAuto);
+    if (currentFilter === 'expense') filtered = filtered.filter(t => t.type === 'expense');
+
+    // เรียงลำดับตามวันที่ล่าสุดขึ้นก่อน และเอารายการอัตโนมัติไว้กลุ่มเดียวกันอย่างเป็นระเบียบ
+    filtered.sort((a, b) => {
+        if (a.date !== b.date) return b.date.localeCompare(a.date);
+        if (a.isAuto !== b.isAuto) return a.isAuto ? 1 : -1;
+        return 0;
+    });
+
+    document.getElementById('txCountLabel').textContent = `${filtered.length} รายการ`;
+
+    if (filtered.length === 0) {
+        container.innerHTML = `
+            <div class="bg-white rounded-3xl p-8 text-center border border-slate-200/80">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2.5">
+                    <i class="ph-bold ph-receipt text-2xl"></i>
+                </div>
+                <p class="text-sm font-semibold text-slate-700">ยังไม่มีรายการในหมวดนี้</p>
+                <p class="text-xs text-slate-400 mt-1">กดปุ่มบันทึกรายจ่ายหรือรายรับด้านบนเพื่อเริ่มต้น</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = filtered.map(tx => {
+        const isIncome = tx.type === 'income';
+        const iconClass = CATEGORY_ICONS[tx.category] || 'ph-receipt';
+        const amountColor = isIncome ? 'text-brandGreen' : 'text-slate-900';
+        const amountPrefix = isIncome ? '+' : '-';
+        const iconBg = isIncome ? 'bg-emerald-50 text-brandGreen' : (tx.isAuto ? 'bg-amber-50 text-amber-600' : 'bg-slate-100 text-slate-700');
+
+        const autoBadge = tx.isAuto
+            ? `<span class="inline-flex items-center gap-0.5 text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${isIncome ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">อัตโนมัติ</span>`
+            : '';
+
+        return `
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center shrink-0">
+                        <i class="ph-bold ${iconClass} text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <p class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(tx.title)}</p>
+                            ${autoBadge}
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">
+                            ${escapeHtml(tx.category)} • <span class="font-num">${formatThaiDateShort(tx.date)}</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold font-num ${amountColor}">${amountPrefix}${formatCurrency(tx.amount)}</span>
+                    <div class="flex items-center gap-0.5 ml-1">
+                        <button onclick="openEditTransactionModal('${tx.id}')" class="w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center" title="แก้ไข">
+                            <i class="ph-bold ph-pencil-simple text-sm"></i>
+                        </button>
+                        <button onclick="deleteTransaction('${tx.id}')" class="w-7 h-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center" title="ลบ">
+                            <i class="ph-bold ph-trash text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+// ==================== RECURRING SETTINGS MANAGEMENT ====================
+
+function renderRecurringSettings() {
+    document.getElementById('salaryAmountInput').value = appState.settings.salaryAmount || '';
+    document.getElementById('salaryActiveToggle').checked = appState.settings.salaryActive;
+
+    const listEl = document.getElementById('recurringExpensesList');
+    const items = appState.settings.recurringExpenses;
+
+    const totalActiveFixed = items
+        .filter(i => i.active)
+        .reduce((sum, i) => sum + (Number(i.amount) || 0), 0);
+    
+    document.getElementById('totalFixedConfigDisplay').textContent = formatCurrency(totalActiveFixed);
+
+    if (items.length === 0) {
+        listEl.innerHTML = `
+            <div class="bg-slate-50 rounded-2xl p-5 text-center border border-dashed border-slate-300">
+                <p class="text-xs text-slate-500">ยังไม่มีรายการจ่ายฟิคประจำเดือน กดปุ่ม "+ เพิ่มรายการฟิค" ด้านบน</p>
+            </div>
+        `;
+        return;
+    }
+
+    listEl.innerHTML = items.map(item => {
+        const iconClass = CATEGORY_ICONS[item.category] || 'ph-receipt';
+        return `
+            <div class="bg-cream rounded-2xl p-3 border ${item.active ? 'border-slate-200' : 'border-slate-200/60 opacity-60'} flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ${iconClass} text-base"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(item.title)}</p>
+                        <p class="text-xs font-bold font-num text-amber-700">${formatCurrency(item.amount)} <span class="font-sans font-normal text-[11px] text-slate-500">• ${escapeHtml(item.category)}</span></p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <!-- Toggle เปิด/ปิด -->
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" onchange="toggleRecurringItem('${item.id}')" class="sr-only peer" ${item.active ? 'checked' : ''}>
+                        <div class="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brandGreen"></div>
+                    </label>
+                    <button onclick="openRecurringExpenseModal('${item.id}')" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-600 flex items-center justify-center">
+                        <i class="ph-bold ph-pencil-simple text-xs"></i>
+                    </button>
+                    <button onclick="deleteRecurringItem('${item.id}')" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-rose-600 flex items-center justify-center">
+                        <i class="ph-bold ph-trash text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function saveSalarySetting() {
+    const val = parseFloat(document.getElementById('salaryAmountInput').value) || 0;
+    const isActive = document.getElementById('salaryActiveToggle').checked;
+    appState.settings.salaryAmount = val;
+    appState.settings.salaryActive = isActive;
+    saveState();
+    showToast('บันทึกการตั้งค่าเงินเดือนแล้ว');
+}
+
+function syncRecurringToCurrentCycle() {
+    saveSalarySetting();
+    ensureCycleInitialized(appState.selectedCycleKey, true);
+    saveState();
+    renderAll();
+    showToast('อัปเดตรายการประจำเข้ารอบนี้เรียบร้อย');
+}
+
+function openRecurringExpenseModal(editId = null) {
+    const modal = document.getElementById('recurringModal');
+    const form = document.getElementById('recurringForm');
+    form.reset();
+
+    if (editId) {
+        const item = appState.settings.recurringExpenses.find(i => i.id === editId);
+        if (item) {
+            document.getElementById('recModalTitle').textContent = 'แก้ไขรายจ่ายฟิคประจำ';
+            document.getElementById('recId').value = item.id;
+            document.getElementById('recTitle').value = item.title;
+            document.getElementById('recAmount').value = item.amount;
+            document.getElementById('recCategory').value = item.category;
+        }
+    } else {
+        document.getElementById('recModalTitle').textContent = 'เพิ่มรายจ่ายฟิคทุกเดือน';
+        document.getElementById('recId').value = '';
+    }
+    modal.classList.remove('hidden');
+}
+
+function saveRecurringExpense(e) {
+    e.preventDefault();
+    const id = document.getElementById('recId').value;
+    const title = document.getElementById('recTitle').value.trim();
+    const amount = parseFloat(document.getElementById('recAmount').value) || 0;
+    const category = document.getElementById('recCategory').value;
+
+    if (!title || amount <= 0) return;
+
+    if (id) {
+        const idx = appState.settings.recurringExpenses.findIndex(i => i.id === id);
+        if (idx !== -1) {
+            appState.settings.recurringExpenses[idx] = {
+                ...appState.settings.recurringExpenses[idx],
+                title,
+                amount,
+                category
+            };
+        }
+    } else {
+        appState.settings.recurringExpenses.push({
+            id: 'rec_' + Date.now(),
+            title,
+            amount,
+            category,
+            active: true
+        });
+    }
+
+    saveState();
+    closeModal('recurringModal');
+    renderRecurringSettings();
+    showToast('บันทึกรายการฟิคประจำแล้ว');
+}
+
+function toggleRecurringItem(id) {
+    const item = appState.settings.recurringExpenses.find(i => i.id === id);
+    if (item) {
+        item.active = !item.active;
+        saveState();
+        renderRecurringSettings();
+    }
+}
+
+function deleteRecurringItem(id) {
+    appState.settings.recurringExpenses = appState.settings.recurringExpenses.filter(i => i.id !== id);
+    saveState();
+    renderRecurringSettings();
+    showToast('ลบรายการฟิคประจำแล้ว');
+}
+
+// ==================== DAILY TRANSACTIONS MODAL & CRUD ====================
+
+function populateCategorySelect(type, selectedCat = null) {
+    const select = document.getElementById('txCategory');
+    const list = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+    select.innerHTML = list.map(cat => `<option value="${cat}" ${cat === selectedCat ? 'selected' : ''}>${cat}</option>`).join('');
+}
+
+function setFormTxType(type) {
+    document.getElementById('txType').value = type;
+    const btnExp = document.getElementById('typeBtnExpense');
+    const btnInc = document.getElementById('typeBtnIncome');
+
+    if (type === 'expense') {
+        btnExp.className = 'py-2 rounded-xl text-xs font-bold bg-rose-600 text-white transition';
+        btnInc.className = 'py-2 rounded-xl text-xs font-bold text-slate-600 transition';
+        document.getElementById('txModalTitle').textContent = 'บันทึกรายจ่าย';
+    } else {
+        btnInc.className = 'py-2 rounded-xl text-xs font-bold bg-brandGreen text-white transition';
+        btnExp.className = 'py-2 rounded-xl text-xs font-bold text-slate-600 transition';
+        document.getElementById('txModalTitle').textContent = 'บันทึกรายรับ';
+    }
+    populateCategorySelect(type);
+}
+
+function openTransactionModal(type = 'expense') {
+    document.getElementById('transactionForm').reset();
+    document.getElementById('txId').value = '';
+    setFormTxType(type);
+
+    // ตั้งค่าวันที่เริ่มต้นให้อยู่ในช่วงรอบเดือนที่กำลังดูอยู่
+    const info = getCycleInfo(appState.selectedCycleKey);
+    const todayISO = toISODateString(new Date());
+    if (todayISO >= info.startISO && todayISO <= info.endISO) {
+        document.getElementById('txDate').value = todayISO;
+    } else {
+        document.getElementById('txDate').value = info.startISO;
+    }
+
+    document.getElementById('transactionModal').classList.remove('hidden');
+    setTimeout(() => document.getElementById('txAmount').focus(), 100);
+}
+
+function openEditTransactionModal(txId) {
+    const cycleData = appState.cycles[appState.selectedCycleKey];
+    if (!cycleData) return;
+    const tx = cycleData.transactions.find(t => t.id === txId);
+    if (!tx) return;
+
+    document.getElementById('txId').value = tx.id;
+    setFormTxType(tx.type);
+    document.getElementById('txModalTitle').textContent = 'แก้ไขรายการ';
+    document.getElementById('txAmount').value = tx.amount;
+    document.getElementById('txTitle').value = tx.title;
+    populateCategorySelect(tx.type, tx.category);
+    document.getElementById('txDate').value = tx.date;
+
+    document.getElementById('transactionModal').classList.remove('hidden');
+}
+
+function saveTransaction(e) {
+    e.preventDefault();
+    const id = document.getElementById('txId').value;
+    const type = document.getElementById('txType').value;
+    const amount = parseFloat(document.getElementById('txAmount').value) || 0;
+    const title = document.getElementById('txTitle').value.trim();
+    const category = document.getElementById('txCategory').value;
+    const date = document.getElementById('txDate').value;
+
+    if (!title || amount <= 0 || !date) return;
+
+    const cycleData = appState.cycles[appState.selectedCycleKey];
+
+    if (id) {
+        const idx = cycleData.transactions.findIndex(t => t.id === id);
+        if (idx !== -1) {
+            cycleData.transactions[idx] = {
+                ...cycleData.transactions[idx],
+                type,
+                amount,
+                title,
+                category,
+                date
+            };
+        }
+    } else {
+        cycleData.transactions.unshift({
+            id: 'tx_' + Date.now(),
+            isAuto: false,
+            type,
+            title,
+            amount,
+            category,
+            date
+        });
+    }
+
+    saveState();
+    closeModal('transactionModal');
+    renderAll();
+    showToast(id ? 'แก้ไขรายการเรียบร้อย' : 'บันทึกรายการเรียบร้อย');
+}
+
+function deleteTransaction(txId) {
+    const cycleData = appState.cycles[appState.selectedCycleKey];
+    if (!cycleData) return;
+    cycleData.transactions = cycleData.transactions.filter(t => t.id !== txId);
+    saveState();
+    renderAll();
+    showToast('ลบรายการแล้ว');
+}
+
+// ==================== MANUAL ROLLOVER MODAL ====================
+
+function openRolloverModal() {
+    const nextKey = shiftCycleKey(appState.selectedCycleKey, 1);
+    const nextInfo = getCycleInfo(nextKey);
+    
+    const salaryPreview = appState.settings.salaryActive ? appState.settings.salaryAmount : 0;
+    const fixedPreview = appState.settings.recurringExpenses
+        .filter(i => i.active)
+        .reduce((sum, i) => sum + (Number(i.amount) || 0), 0);
+
+    document.getElementById('nextCyclePreviewName').textContent = `${nextInfo.title} (${nextInfo.rangeText})`;
+    document.getElementById('nextCyclePreviewSalary').textContent = `+${formatCurrency(salaryPreview)}`;
+    document.getElementById('nextCyclePreviewFixed').textContent = `-${formatCurrency(fixedPreview)}`;
+
+    document.getElementById('rolloverModal').classList.remove('hidden');
+}
+
+function executeManualRollover() {
+    const nextKey = shiftCycleKey(appState.selectedCycleKey, 1);
+    ensureCycleInitialized(nextKey, false);
+    appState.selectedCycleKey = nextKey;
+    saveState();
+    closeModal('rolloverModal');
+    renderAll();
+    showToast(`เริ่มต้น ${getCycleInfo(nextKey).title} พร้อมสร้างรายการอัตโนมัติแล้ว`);
+}
+
+// ==================== REPORT & EXPORT / IMPORT ====================
+
+function renderCategoryBreakdown() {
+    const info = getCycleInfo(appState.selectedCycleKey);
+    document.getElementById('reportCycleLabel').textContent = `${info.fullTitle} (${info.rangeText})`;
+
+    const cycleData = appState.cycles[appState.selectedCycleKey] || { transactions: [] };
+    const expenses = cycleData.transactions.filter(t => t.type === 'expense');
+    const totalExp = expenses.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+    const container = document.getElementById('categoryBreakdownList');
+    if (expenses.length === 0 || totalExp === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">ยังไม่มีข้อมูลรายจ่ายในรอบนี้</p>`;
+        return;
+    }
+
+    const catMap = {};
+    expenses.forEach(t => {
+        catMap[t.category] = (catMap[t.category] || 0) + (Number(t.amount) || 0);
+    });
+
+    const sorted = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+
+    container.innerHTML = sorted.map(([cat, amt]) => {
+        const pct = Math.round((amt / totalExp) * 100);
+        const icon = CATEGORY_ICONS[cat] || 'ph-receipt';
+        return `
+            <div>
+                <div class="flex items-center justify-between text-xs mb-1">
+                    <span class="font-medium text-slate-700 flex items-center gap-1.5">
+                        <i class="ph-bold ${icon} text-slate-500"></i> ${escapeHtml(cat)}
+                    </span>
+                    <span class="font-num font-bold text-slate-900">${formatCurrency(amt)} <span class="text-slate-400 font-normal">(${pct}%)</span></span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-navyDark rounded-full" style="width: ${pct}%"></div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function exportCSV() {
+    const info = getCycleInfo(appState.selectedCycleKey);
+    const cycleData = appState.cycles[appState.selectedCycleKey] || { transactions: [] };
+    
+    // เพิ่ม BOM (\uFEFF) เพื่อให้ Excel เปิดภาษาไทยได้ไม่เพี้ยน
+    let csv = '\uFEFFรอบบัญชี,วันที่,ประเภท,รูปแบบ,หมวดหมู่,รายการ,จำนวนเงิน (บาท)\n';
+    
+    cycleData.transactions.forEach(t => {
+        const typeTh = t.type === 'income' ? 'รายรับ' : 'รายจ่าย';
+        const autoTh = t.isAuto ? 'อัตโนมัติสิ้นเดือน' : 'จดเอง';
+        const cleanTitle = `"${String(t.title).replace(/"/g, '""')}"`;
+        csv += `"${info.title}",${t.date},${typeTh},${autoTh},"${t.category}",${cleanTitle},${t.amount}\n`;
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `รายรับรายจ่าย_${appState.selectedCycleKey}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('ส่งออกไฟล์ Excel (.CSV) เรียบร้อย');
+}
+
+function exportJSON() {
+    const dataStr = JSON.stringify(appState, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `backup_budget_${toISODateString(new Date())}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('สำรองข้อมูลไฟล์ .JSON เรียบร้อย');
+}
+
+function importJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const imported = JSON.parse(e.target.result);
+            if (imported && imported.settings && imported.cycles) {
+                appState = imported;
+                saveState();
+                renderAll();
+                showToast('นำเข้าข้อมูลสำรองสำเร็จ');
+            } else {
+                showToast('รูปแบบไฟล์ไม่ถูกต้อง');
+            }
+        } catch (err) {
+            showToast('ไม่สามารถอ่านไฟล์ได้');
+        }
+        event.target.value = '';
+    };
+    reader.readAsText(file);
+}
+
+function confirmResetAllData() {
+    // สร้างกล่องยืนยันแบบกำหนดเองแทน confirm()
+    const existing = document.getElementById('customConfirmBox');
+    if (existing) existing.remove();
+
+    const box = document.createElement('div');
+    box.id = 'customConfirmBox';
+    box.className = 'fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4';
+    box.innerHTML = `
+        <div class="bg-white w-full max-w-[360px] rounded-3xl p-5 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-3">
+                <i class="ph-bold ph-warning text-2xl"></i>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 mb-1">ล้างข้อมูลทั้งหมด?</h4>
+            <p class="text-xs text-slate-500 mb-4">รายการที่บันทึกไว้ทั้งหมดจะถูกลบและรีเซ็ตกลับเป็นค่าเริ่มต้น</p>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="document.getElementById('customConfirmBox').remove()" class="py-2.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">ยกเลิก</button>
+                <button onclick="executeResetAll()" class="py-2.5 rounded-xl text-xs font-bold bg-rose-600 text-white">ยืนยันล้างข้อมูล</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(box);
+}
+
+function executeResetAll() {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+}
+
+// ==================== HELPERS ====================
+
+function closeModal(modalId) {
+    document.getElementById(modalId).classList.add('hidden');
+}
+
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMessage').textContent = msg;
+    toast.classList.remove('opacity-0');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0');
+    }, 2600);
+}
+
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+// เริ่มทำงานเมื่อโหลดหน้าเว็บเสร็จสมบูรณ์
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
