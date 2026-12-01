@@ -7,7 +7,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Prompt & Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Tesseract.js สำหรับอ่านข้อความจากรูปภาพสลิป -->
@@ -21,11 +21,11 @@
                         sans: ['Prompt', 'Inter', 'sans-serif'],
                     },
                     colors: {
-                        primary: '#4F46E5',
-                        secondary: '#0EA5E9',
-                        accent: '#10B981',
-                        danger: '#EF4444',
-                        warning: '#F59E0B',
+                        primary: '#A98BEF',
+                        secondary: '#7CC6FE',
+                        accent: '#B9E8A2',
+                        danger: '#F26B5B',
+                        warning: '#F6C77E',
                     }
                 }
             }
@@ -34,7 +34,6 @@
     <style>
         body {
             font-family: 'Prompt', 'Inter', sans-serif;
-            background-color: #F3F4F6;
             -webkit-tap-highlight-color: transparent;
         }
         /* ซ่อน Scrollbar แต่ยังเลื่อนได้ */
@@ -54,135 +53,324 @@
             position: absolute;
             inset: 0;
             border-radius: 9999px;
-            background-color: #EF4444;
+            background-color: #F26B5B;
             animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
             z-index: -1;
         }
 
+        /* ================= NEO-BRUTALISM FLAT SOLID PALETTE (NO GRADIENTS) ================= */
         :root {
-            --buzz-purple: #613B6F;
-            --buzz-green: #8DAC50;
-            --buzz-peach: #F5C290;
-            --buzz-white: #FBFBFB;
-            --buzz-grape: #A89EA8;
-            --buzz-red: #DB382D;
-            --buzz-bg: #17131B;
-            --buzz-surface: #241E29;
-            --buzz-surface-2: #302838;
-            --buzz-border: #493D50;
-            --buzz-text: #FBFBFB;
-            --buzz-muted: #A89EA8;
+            --neo-ink: #1E1B24;
+            --neo-purple: #A98BEF;
+            --neo-lime: #B9E8A2;
+            --neo-pink: #F4A8C5;
+            --neo-peach: #F6A67E;
+            --neo-yellow: #FCE181;
+            --neo-cream: #FFF9EE;
+            --neo-card: #FFFFFF;
+            --neo-sky: #9AD7F5;
+            --neo-red: #F26B5B;
         }
-        body, #app { background: var(--buzz-bg) !important; color: var(--buzz-text) !important; }
-        #app { box-shadow: 0 0 45px rgba(0,0,0,.38); }
-        header { background: linear-gradient(135deg, #613B6F 0%, #382744 58%, #211B2A 100%) !important; }
-        main { background: var(--buzz-bg); }
-        #app .bg-white, #app .bg-gray-50, #app .bg-gray-100,
-        #app .bg-gray-50\/80, #app .bg-emerald-50\/70, #app .bg-rose-50\/70,
-        #app .bg-indigo-50, #app .bg-indigo-50\/80, #app .bg-indigo-50\/30,
-        #app .bg-emerald-50\/50, #app .bg-rose-50\/50 {
-            background-color: var(--buzz-surface) !important;
-        }
-        #app .border-gray-100, #app .border-gray-200, #app .border-indigo-100,
-        #app .border-indigo-200, #app .border-emerald-100, #app .border-rose-100 {
-            border-color: var(--buzz-border) !important;
-        }
-        #app .text-gray-900, #app .text-gray-800, #app .text-gray-700,
-        #app .text-gray-600, #app .text-indigo-950, #app .text-emerald-900,
-        #app .text-rose-900 { color: var(--buzz-text) !important; }
-        #app .text-gray-500, #app .text-gray-400 { color: var(--buzz-muted) !important; }
-        #app input, #app select, #app textarea {
-            background-color: var(--buzz-surface-2) !important;
-            color: var(--buzz-text) !important;
-            border-color: var(--buzz-border) !important;
-        }
-        #app input::placeholder { color: #A89EA8 !important; }
-        #app nav { background: rgba(36,30,41,.96) !important; border-color: var(--buzz-border) !important; }
-        #app .shadow-sm, #app .shadow-md, #app .shadow-lg { box-shadow: 0 8px 22px rgba(0,0,0,.22) !important; }
-        #app .bg-indigo-600, #app .bg-indigo-500 { background-color: var(--buzz-purple) !important; }
-        #app .text-indigo-600, #app .text-indigo-700 { color: var(--buzz-peach) !important; }
-        #app .bg-indigo-100, #app .bg-indigo-50 { background-color: #3A2C43 !important; }
-        #app .bg-emerald-500, #app .bg-emerald-600 { background-color: var(--buzz-green) !important; }
-        #app .text-emerald-600, #app .text-emerald-700 { color: var(--buzz-green) !important; }
-        #app .bg-amber-500, #app .bg-amber-600 { background-color: var(--buzz-peach) !important; color: #302333 !important; }
-        #app .bg-red-500, #app .bg-rose-500 { background-color: var(--buzz-red) !important; }
-        #app .text-rose-500, #app .text-red-500, #app .text-red-600 { color: #F07870 !important; }
-        #app .bg-sky-500, #app .bg-blue-600 { background-color: var(--buzz-purple) !important; }
-        #app .bg-gray-800 { background-color: #100D13 !important; }
-        #app .hover\:bg-gray-50:hover, #app .hover\:bg-gray-100:hover { background-color: var(--buzz-surface-2) !important; }
-        #app .bg-black\/60 { background-color: rgba(0,0,0,.78) !important; }
-        #app .text-white { color: #FBFBFB !important; }
-        #app .text-indigo-200, #app .text-sky-100 { color: #D8C9DC !important; }
-        #app .bg-emerald-50\/70 { background-color: #253126 !important; }
-        #app .bg-rose-50\/70 { background-color: #382426 !important; }
-        #app .bg-indigo-50\/80 { background-color: #302638 !important; }
-        #app .bg-gray-200 { background-color: #514757 !important; }
-        #app .bg-gray-300 { background-color: #625767 !important; }
-        #app .bg-emerald-100 { background-color: #35452D !important; }
-        #app .bg-rose-100 { background-color: #512D30 !important; }
-        #app .bg-amber-100 { background-color: #51402F !important; }
-        #app .bg-red-100 { background-color: #512D30 !important; }
-        #app .bg-sky-50 { background-color: #302638 !important; }
-        #app .text-emerald-900, #app .text-rose-900 { color: #FBFBFB !important; }
-        #app .bg-white\/10 { background-color: rgba(251,251,251,.10) !important; }
-        #app .bg-white\/15 { background-color: rgba(251,251,251,.15) !important; }
-        #app .bg-white\/20 { background-color: rgba(251,251,251,.20) !important; }
-        #app .rounded-3xl { border-color: var(--buzz-border); }
-        #app .bg-indigo-600:hover, #app .hover\:bg-indigo-700:hover { background-color: #765084 !important; }
-        #app .text-amber-300 { color: var(--buzz-peach) !important; }
-        #app .text-indigo-900 { color: #FBFBFB !important; }
-        #app .text-indigo-700 { color: #E2CDE9 !important; }
-        #app .bg-purple-600 { background-color: var(--buzz-purple) !important; }
-        #app .border-white\/15 { border-color: rgba(251,251,251,.18) !important; }
-        #app .bg-rose-50 { background-color: #382426 !important; }
-        #app .bg-emerald-50 { background-color: #253126 !important; }
-        #app .bg-amber-50 { background-color: #51402F !important; }
-        #app .bg-red-50 { background-color: #512D30 !important; }
-        #app .bg-sky-100 { background-color: #302638 !important; }
-        #app .text-gray-800, #app .text-gray-900 { color: #FBFBFB !important; }
-        #app .text-gray-600 { color: #D0C7D2 !important; }
-        #app .text-gray-500 { color: #A89EA8 !important; }
 
+        body {
+            background-color: #A98BEF !important;
+            color: var(--neo-ink) !important;
+        }
+
+        #app {
+            background-color: var(--neo-cream) !important;
+            color: var(--neo-ink) !important;
+            border-left: 2.5px solid var(--neo-ink);
+            border-right: 2.5px solid var(--neo-ink);
+            box-shadow: 0 0 0 4px rgba(30, 27, 36, 0.08) !important;
+        }
+
+        /* Header แบบสีพื้นทึบ ไม่มีไล่สี */
+        header {
+            background-color: var(--neo-yellow) !important;
+            color: var(--neo-ink) !important;
+            border-bottom: 2.5px solid var(--neo-ink);
+            box-shadow: 0 4px 0 var(--neo-ink) !important;
+        }
+        header * {
+            color: var(--neo-ink) !important;
+        }
+        header .header-logo-box {
+            background-color: var(--neo-purple) !important;
+            border: 2px solid var(--neo-ink);
+            box-shadow: 2px 2px 0 var(--neo-ink);
+        }
+        header .header-cycle-bar {
+            background-color: #FFFFFF !important;
+            border: 2px solid var(--neo-ink) !important;
+            box-shadow: 3px 3px 0 var(--neo-ink);
+        }
+        header button {
+            background-color: #FFFFFF !important;
+            border: 2px solid var(--neo-ink) !important;
+            box-shadow: 2px 2px 0 var(--neo-ink);
+        }
+        header button:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--neo-ink);
+        }
+
+        main {
+            background-color: var(--neo-cream) !important;
+        }
+
+        /* Cards & Surfaces แบบ Flat Solid */
+        #app .bg-white,
+        #app .bg-gray-50,
+        #app .bg-gray-100,
+        #app .bg-gray-50\/80 {
+            background-color: var(--neo-card) !important;
+        }
+
+        #app .bg-emerald-50\/70,
+        #app .bg-emerald-50\/50,
+        #app .bg-emerald-50 {
+            background-color: #DDF7D0 !important;
+        }
+
+        #app .bg-rose-50\/70,
+        #app .bg-rose-50\/50,
+        #app .bg-rose-50 {
+            background-color: #FCDCE7 !important;
+        }
+
+        #app .bg-indigo-50,
+        #app .bg-indigo-50\/80,
+        #app .bg-indigo-50\/30 {
+            background-color: #ECE3FF !important;
+        }
+
+        #app .bg-amber-50\/40,
+        #app .bg-amber-100\/80 {
+            background-color: #FFF0BE !important;
+        }
+
+        /* Borders & Neo-Brutalist Hard Shadows */
+        #app .border-gray-100,
+        #app .border-gray-200,
+        #app .border-indigo-100,
+        #app .border-indigo-200,
+        #app .border-emerald-100,
+        #app .border-rose-100,
+        #app .border-amber-300 {
+            border: 2px solid var(--neo-ink) !important;
+        }
+
+        #app .rounded-2xl,
+        #app .rounded-3xl {
+            border: 2px solid var(--neo-ink);
+        }
+
+        #app .shadow-xs,
+        #app .shadow-sm,
+        #app .shadow-md,
+        #app .shadow-lg {
+            box-shadow: 3px 3px 0 var(--neo-ink) !important;
+        }
+
+        /* Typography Colors */
+        #app .text-gray-900,
+        #app .text-gray-800,
+        #app .text-gray-700,
+        #app .text-gray-600,
+        #app .text-indigo-950,
+        #app .text-indigo-900,
+        #app .text-emerald-900,
+        #app .text-rose-900 {
+            color: var(--neo-ink) !important;
+        }
+        #app .text-gray-500,
+        #app .text-gray-400 {
+            color: #5C5566 !important;
+        }
+
+        /* Inputs & Selects */
+        #app input,
+        #app select,
+        #app textarea {
+            background-color: #FFFFFF !important;
+            color: var(--neo-ink) !important;
+            border: 2px solid var(--neo-ink) !important;
+        }
+
+        /* Buttons แบบ Flat Solid (ไม่มี Gradient) */
+        #app .bg-indigo-600,
+        #app .bg-indigo-500 {
+            background-color: var(--neo-purple) !important;
+            color: var(--neo-ink) !important;
+            border: 2px solid var(--neo-ink) !important;
+        }
+        #app .text-indigo-600,
+        #app .text-indigo-700 {
+            color: #553596 !important;
+        }
+
+        #app .bg-emerald-500,
+        #app .bg-emerald-600 {
+            background-color: var(--neo-lime) !important;
+            color: var(--neo-ink) !important;
+            border: 2px solid var(--neo-ink) !important;
+        }
+        #app .text-emerald-600,
+        #app .text-emerald-700 {
+            color: #26632E !important;
+        }
+
+        #app .bg-rose-500,
+        #app .bg-red-500 {
+            background-color: var(--neo-red) !important;
+            color: #FFFFFF !important;
+            border: 2px solid var(--neo-ink) !important;
+        }
+        #app .text-rose-600,
+        #app .text-red-600,
+        #app .text-red-500 {
+            color: #C93B2B !important;
+        }
+
+        #app .bg-amber-500,
+        #app .bg-amber-600 {
+            background-color: var(--neo-yellow) !important;
+            color: var(--neo-ink) !important;
+            border: 2px solid var(--neo-ink) !important;
+        }
+
+        #app .bg-gray-800 {
+            background-color: var(--neo-ink) !important;
+            color: #FFFFFF !important;
+            border: 2px solid var(--neo-ink) !important;
+        }
+
+        /* ปุ่มด่วน 2 ปุ่มหน้าแรก (สแกนสลิป & จดรายการเอง) แบบสีทึบ */
+        .btn-quick-slip {
+            background-color: var(--neo-sky) !important;
+            color: var(--neo-ink) !important;
+            border: 2px solid var(--neo-ink) !important;
+            box-shadow: 4px 4px 0 var(--neo-ink) !important;
+        }
+        .btn-quick-slip span {
+            color: var(--neo-ink) !important;
+        }
+        .btn-quick-add {
+            background-color: var(--neo-pink) !important;
+            color: var(--neo-ink) !important;
+            border: 2px solid var(--neo-ink) !important;
+            box-shadow: 4px 4px 0 var(--neo-ink) !important;
+        }
+        .btn-quick-add span {
+            color: var(--neo-ink) !important;
+        }
+
+        /* Cartoon Gallery Card */
+        .cartoon-gallery {
+            background-color: #A98BEF !important;
+            color: var(--neo-ink) !important;
+            border: 2.5px solid var(--neo-ink) !important;
+            box-shadow: 4px 4px 0 var(--neo-ink) !important;
+        }
+        .cartoon-banner-pill {
+            background-color: #A98BEF;
+            border: 2px solid var(--neo-ink);
+            box-shadow: 2px 2px 0 var(--neo-ink);
+        }
+        .cartoon-tile {
+            border: 2px solid var(--neo-ink);
+            box-shadow: 3px 3px 0 var(--neo-ink);
+        }
+        .cartoon-tile-night {
+            background-color: #1D355E;
+            color: #FFFFFF;
+        }
+        .cartoon-tile-golden {
+            background-color: #F69A73;
+            color: var(--neo-ink);
+        }
+
+        /* Bottom Navigation Bar */
+        #app nav {
+            background-color: var(--neo-ink) !important;
+            border-top: 2.5px solid var(--neo-ink) !important;
+        }
+        #app nav .nav-btn {
+            min-width: 56px;
+            min-height: 46px;
+            justify-content: center;
+            color: #A59FB0 !important;
+            border: 2px solid transparent;
+            transition: all 0.15s ease;
+        }
+        #app nav .nav-btn.text-indigo-600 {
+            background-color: #FFFFFF !important;
+            color: var(--neo-ink) !important;
+            border: 2px solid var(--neo-ink) !important;
+            box-shadow: 2px 2px 0 var(--neo-lime);
+        }
+
+        #app button:active {
+            transform: translate(1px, 1px);
+        }
+        #app .bg-black\/60,
+        #app .bg-black\/70 {
+            background-color: rgba(30, 27, 36, 0.72) !important;
+        }
+        #pending-badge {
+            background-color: #F26B5B !important;
+            color: #FFFFFF !important;
+            border: 1.5px solid var(--neo-ink);
+        }
     </style>
 </head>
-<body class="text-gray-800 antialiased selection:bg-indigo-100 selection:text-indigo-700">
+<body class="antialiased selection:bg-purple-200 selection:text-black">
 
     <!-- Mobile App Container -->
-    <div id="app" class="max-w-md mx-auto min-h-screen bg-gray-50 shadow-2xl relative pb-24 flex flex-col">
+    <div id="app" class="max-w-md mx-auto min-h-screen relative pb-24 flex flex-col">
         
-        <!-- Top Header & Cycle Selector -->
-        <header class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-blue-800 text-white pt-5 pb-6 px-5 rounded-b-3xl shadow-lg sticky top-0 z-30">
+        <!-- Top Header & Cycle Selector (Flat Solid Style) -->
+        <header class="pt-5 pb-5 px-5 rounded-b-3xl sticky top-0 z-30">
             <div class="flex justify-between items-center mb-3">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-lg shadow-inner">
-                        <i class="fa-solid fa-wallet text-amber-300"></i>
+                    <div class="header-logo-box w-10 h-10 rounded-xl flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-wallet"></i>
                     </div>
                     <div>
-                        <h1 class="font-bold text-lg leading-tight tracking-tight">My moneyyy</h1>
-                        <p class="text-[11px] text-indigo-200" id="header-cycle-label">รอบบิล: 1 มี.ค. - 31 มี.ค. 2026</p>
+                        <h1 class="font-extrabold text-lg leading-tight tracking-tight">My moneyyy</h1>
+                        <p class="text-[11px] font-semibold" id="header-cycle-label">รอบบิล: 1 มี.ค. - 31 มี.ค. 2026</p>
                     </div>
                 </div>
                 
                 <div class="flex items-center gap-2">
-                <button id="language-toggle" onclick="toggleLanguage()" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/15">TH / EN</button>
-                <!-- ปุ่มแจ้งเตือนสลิปรออนุมัติ (Approve Queue) -->
-                <button onclick="switchTab('transactions'); setTxFilter('pending')" class="relative p-2.5 rounded-2xl bg-white/15 hover:bg-white/25 transition active:scale-95" title="รายการสลิปรออนุมัติ">
-                    <i class="fa-solid fa-bell text-lg"></i>
-                    <span id="pending-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow badge-pulse">0</span>
-                </button>
+                    <!-- ปุ่มเปลี่ยนภาษา โชว์เฉพาะภาษาปัจจุบัน + ไอคอนลูกโลกเส้นๆ -->
+                    <button id="language-toggle" onclick="toggleLanguage()" class="text-xs font-extrabold px-2.5 py-2 rounded-xl transition flex items-center gap-1.5" title="เปลี่ยนภาษา / Switch language">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                            <path d="M2 12h20"/>
+                        </svg>
+                        <span id="language-code-label">TH</span>
+                    </button>
+                    <!-- ปุ่มแจ้งเตือนสลิปรออนุมัติ (Approve Queue) -->
+                    <button onclick="switchTab('transactions'); setTxFilter('pending')" class="relative p-2.5 rounded-xl transition" title="รายการสลิปรออนุมัติ">
+                        <i class="fa-solid fa-bell text-base"></i>
+                        <span id="pending-badge" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 text-[11px] font-bold rounded-full flex items-center justify-center badge-pulse">0</span>
+                    </button>
                 </div>
             </div>
 
             <!-- Month / Billing Cycle Switcher -->
-            <div class="flex items-center justify-between bg-white/10 backdrop-blur-md rounded-2xl p-1.5 border border-white/15">
-                <button onclick="changeMonthOffset(-1)" class="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-white/20 active:scale-90 transition">
+            <div class="header-cycle-bar flex items-center justify-between rounded-2xl p-1.5">
+                <button onclick="changeMonthOffset(-1)" class="w-9 h-9 rounded-xl flex items-center justify-center transition">
                     <i class="fa-solid fa-chevron-left text-sm"></i>
                 </button>
                 <div class="text-center">
-                    <div id="current-period-title" class="font-semibold text-sm">มีนาคม 2026</div>
-                    <div id="current-period-dates" class="text-[11px] text-indigo-200">31 มี.ค. - 30 เม.ย.</div>
+                    <div id="current-period-title" class="font-extrabold text-sm">มีนาคม 2026</div>
+                    <div id="current-period-dates" class="text-[11px] font-medium">31 มี.ค. - 30 เม.ย.</div>
                 </div>
-                <button onclick="changeMonthOffset(1)" class="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-white/20 active:scale-90 transition">
+                <button onclick="changeMonthOffset(1)" class="w-9 h-9 rounded-xl flex items-center justify-center transition">
                     <i class="fa-solid fa-chevron-right text-sm"></i>
                 </button>
             </div>
@@ -193,36 +381,145 @@
 
             <!-- ================= TAB 1: DASHBOARD (ภาพรวม & แผนแบ่งเงิน %) ================= -->
             <section id="tab-dashboard" class="space-y-5">
+
+                <!-- Retro Cartoon Gallery Card -->
+                <section class="cartoon-gallery rounded-[26px] p-3.5">
+                    <div class="text-center mb-2">
+                        <span class="inline-block px-3 py-0.5 text-[10px] font-black tracking-[0.2em] uppercase bg-[#A98BEF]">MY LITTLE GALLERY</span>
+                    </div>
+                    <div class="cartoon-banner-pill rounded-2xl px-3 py-2 text-center mb-3">
+                        <h3 class="text-base sm:text-lg font-black tracking-tight leading-tight">A little joy, a lot of dreams ✦</h3>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <!-- Card 1: Starry Night -->
+                        <div class="cartoon-tile cartoon-tile-night rounded-2xl overflow-hidden flex flex-col justify-between">
+                            <div class="px-3 pt-2.5 pb-1">
+                                <p class="font-black text-sm leading-tight text-white">Starry Night <span class="text-[#FCE181]">✦</span></p>
+                                <p class="text-[11px] font-bold text-white/95">ฝันใต้ดวงดาว</p>
+                            </div>
+                            <svg viewBox="0 0 220 155" role="img" aria-label="การ์ตูนก้อนเมฆใส่หมวกนอนใต้ดวงดาว" class="w-full h-[126px] block">
+                                <rect width="220" height="155" fill="#1D355E"/>
+                                <polygon points="24,18 27,25 35,25 29,30 31,37 24,33 17,37 19,30 13,25 21,25" fill="#FCE181" stroke="#1E1B24" stroke-width="1.5"/>
+                                <polygon points="124,22 126,27 132,27 127,30 129,36 124,33 119,36 121,30 116,27 122,27" fill="#FCE181" stroke="#1E1B24" stroke-width="1.5"/>
+                                <polygon points="148,58 151,64 158,64 152,68 154,75 148,71 142,75 144,68 138,64 145,64" fill="#FCE181" stroke="#1E1B24" stroke-width="1.5"/>
+                                <polygon points="196,16 198,20 203,20 199,23 200,28 196,25 192,28 193,23 189,20 194,20" fill="#FCE181"/>
+                                <path d="M174 22 A30 30 0 1 1 146 66 A23 23 0 1 0 174 22 Z" fill="#FFF4D8" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M0 132 L45 106 L88 124 L132 102 L176 122 L220 105 L220 155 L0 155 Z" fill="#234375" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+                                <g>
+                                    <path d="M52 84 C40 84 35 72 44 63 C42 50 56 41 68 47 C76 37 94 38 100 49 C112 48 122 58 118 69 C127 76 121 88 109 87 C103 95 88 95 81 88 C72 95 57 93 52 84 Z" fill="#FFF4D8" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <path d="M54 49 C55 34 73 27 89 35 L77 49 Z" fill="#FFF4D8" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <path d="M52 51 Q70 43 89 51 L86 56 Q70 49 54 56 Z" fill="#FFF4D8" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <circle cx="51" cy="48" r="5" fill="#FFF4D8" stroke="#1E1B24" stroke-width="2.5"/>
+                                    <ellipse cx="76" cy="65" rx="6" ry="7" fill="#FFFFFF" stroke="#1E1B24" stroke-width="2"/>
+                                    <ellipse cx="89" cy="65" rx="6" ry="7" fill="#FFFFFF" stroke="#1E1B24" stroke-width="2"/>
+                                    <circle cx="77" cy="67" r="2.5" fill="#1E1B24"/>
+                                    <circle cx="90" cy="67" r="2.5" fill="#1E1B24"/>
+                                    <path d="M70 63 L82 63" stroke="#1E1B24" stroke-width="2.2"/>
+                                    <path d="M83 63 L95 63" stroke="#1E1B24" stroke-width="2.2"/>
+                                    <path d="M77 77 Q83 82 90 76" fill="none" stroke="#1E1B24" stroke-width="2.2" stroke-linecap="round"/>
+                                    <circle cx="67" cy="73" r="1.2" fill="#1E1B24"/>
+                                    <circle cx="70" cy="76" r="1.2" fill="#1E1B24"/>
+                                    <circle cx="97" cy="74" r="1.2" fill="#1E1B24"/>
+                                </g>
+                                <g fill="#45A859" stroke="#1E1B24" stroke-width="2.4" stroke-linejoin="round">
+                                    <polygon points="14,96 28,125 22,125 32,145 25,145 35,155 -4,155 5,145 -1,145 8,125 2,125"/>
+                                    <polygon points="48,112 60,135 55,135 64,155 32,155 41,135 36,135"/>
+                                    <polygon points="82,115 94,137 89,137 98,155 66,155 75,137 70,137"/>
+                                    <polygon points="142,116 154,138 149,138 158,155 126,155 135,138 130,138"/>
+                                    <polygon points="172,113 184,136 179,136 188,155 156,155 165,136 160,136"/>
+                                    <polygon points="204,95 218,125 212,125 222,145 215,145 224,155 186,155 194,145 188,145 198,125 192,125"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Card 2: Golden Hour -->
+                        <div class="cartoon-tile cartoon-tile-golden rounded-2xl overflow-hidden flex flex-col justify-between">
+                            <div class="px-3 pt-2.5 pb-1">
+                                <p class="font-black text-sm leading-tight">Golden Hour ☼</p>
+                                <p class="text-[11px] font-bold">เก็บช่วงเวลาดีๆ</p>
+                            </div>
+                            <svg viewBox="0 0 220 155" role="img" aria-label="การ์ตูนพระอาทิตย์แว่นดำ ภูเขา และต้นสนเล่นสเก็ต" class="w-full h-[126px] block">
+                                <rect width="220" height="122" fill="#F69A73"/>
+                                <rect y="122" width="220" height="33" fill="#FAD2BE"/>
+                                <path d="M5 42 Q22 30 38 40 Q52 34 62 45 L5 45 Z" fill="#F8AF8E"/>
+                                <path d="M168 35 Q184 24 200 34 Q212 28 220 38 L168 38 Z" fill="#F8AF8E"/>
+                                <g>
+                                    <circle cx="112" cy="48" r="28" fill="#FFF3C4" stroke="#1E1B24" stroke-width="2.5"/>
+                                    <path d="M84 41 L140 41" stroke="#1E1B24" stroke-width="3"/>
+                                    <path d="M90 38 L109 38 L107 52 Q98 55 91 51 Z" fill="#1E1B24"/>
+                                    <path d="M115 38 L134 38 L133 51 Q125 55 117 52 Z" fill="#1E1B24"/>
+                                    <polygon points="99,40 95,46 99,46 97,51 103,44 99,44" fill="#FFFFFF"/>
+                                    <polygon points="124,40 120,46 124,46 122,51 128,44 124,44" fill="#FFFFFF"/>
+                                    <path d="M98 58 Q112 63 126 58 Q123 70 112 70 Q101 70 98 58 Z" fill="#FFFFFF" stroke="#1E1B24" stroke-width="2"/>
+                                    <path d="M100 63 L124 63" stroke="#1E1B24" stroke-width="1.5"/>
+                                    <path d="M106 59 L106 68 M112 60 L112 69 M118 59 L118 68" stroke="#1E1B24" stroke-width="1.3"/>
+                                </g>
+                                <g>
+                                    <path d="M26 105 Q14 98 12 87" fill="none" stroke="#1E1B24" stroke-width="2.5" stroke-linecap="round"/>
+                                    <circle cx="11" cy="85" r="4" fill="#FAD2BE" stroke="#1E1B24" stroke-width="2"/>
+                                    <path d="M76 105 Q88 98 90 87" fill="none" stroke="#1E1B24" stroke-width="2.5" stroke-linecap="round"/>
+                                    <circle cx="91" cy="85" r="4" fill="#FAD2BE" stroke="#1E1B24" stroke-width="2"/>
+                                    <path d="M42 124 L42 138 L35 138" fill="none" stroke="#1E1B24" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M60 124 L60 138 L67 138" fill="none" stroke="#1E1B24" stroke-width="2.5" stroke-linecap="round"/>
+                                    <polygon points="51,64 86,125 16,125" fill="#B58668" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <polygon points="51,64 63,85 57,82 51,87 45,82 39,85" fill="#FFFFFF" stroke="#1E1B24" stroke-width="2" stroke-linejoin="round"/>
+                                    <ellipse cx="45" cy="99" rx="4.5" ry="6" fill="#FFFFFF" stroke="#1E1B24" stroke-width="1.8"/>
+                                    <ellipse cx="57" cy="99" rx="4.5" ry="6" fill="#FFFFFF" stroke="#1E1B24" stroke-width="1.8"/>
+                                    <circle cx="46" cy="99" r="2.3" fill="#1E1B24"/>
+                                    <circle cx="58" cy="99" r="2.3" fill="#1E1B24"/>
+                                    <path d="M47 109 Q51 114 56 109" fill="#F26B5B" stroke="#1E1B24" stroke-width="1.8"/>
+                                </g>
+                                <g>
+                                    <path d="M170 116 L162 135" stroke="#1E1B24" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M186 116 L195 135" stroke="#1E1B24" stroke-width="2.5" stroke-linecap="round"/>
+                                    <rect x="148" y="132" width="18" height="9" rx="3" fill="#F4A8C5" stroke="#1E1B24" stroke-width="2"/>
+                                    <circle cx="152" cy="144" r="3.2" fill="#B9E8A2" stroke="#1E1B24" stroke-width="1.8"/>
+                                    <circle cx="162" cy="144" r="3.2" fill="#B9E8A2" stroke="#1E1B24" stroke-width="1.8"/>
+                                    <rect x="188" y="132" width="18" height="9" rx="3" fill="#F4A8C5" stroke="#1E1B24" stroke-width="2"/>
+                                    <circle cx="192" cy="144" r="3.2" fill="#B9E8A2" stroke="#1E1B24" stroke-width="1.8"/>
+                                    <circle cx="202" cy="144" r="3.2" fill="#B9E8A2" stroke="#1E1B24" stroke-width="1.8"/>
+                                    <polygon points="178,56 196,82 189,82 204,102 196,102 210,118 146,118 160,102 152,102 167,82 160,82" fill="#45A859" stroke="#1E1B24" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <ellipse cx="172" cy="92" rx="4.2" ry="5.5" fill="#FFFFFF" stroke="#1E1B24" stroke-width="1.8"/>
+                                    <ellipse cx="183" cy="92" rx="4.2" ry="5.5" fill="#FFFFFF" stroke="#1E1B24" stroke-width="1.8"/>
+                                    <circle cx="173" cy="92" r="2.2" fill="#1E1B24"/>
+                                    <circle cx="184" cy="92" r="2.2" fill="#1E1B24"/>
+                                    <path d="M173 102 Q178 107 183 102" fill="none" stroke="#1E1B24" stroke-width="2" stroke-linecap="round"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
                 
                 <!-- Summary Balance Card -->
                 <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
                     <div class="flex justify-between items-start mb-4">
                         <div>
-                            <p class="text-xs text-gray-500 font-medium">ยอดคงเหลือสุทธิรอบบิลนี้</p>
-                            <h2 id="dash-net-balance" class="text-3xl font-bold text-gray-900 mt-0.5">฿0.00</h2>
+                            <p class="text-xs text-gray-500 font-semibold">ยอดคงเหลือสุทธิรอบบิลนี้</p>
+                            <h2 id="dash-net-balance" class="text-3xl font-black text-gray-900 mt-0.5">฿0.00</h2>
                         </div>
-                        <button onclick="applyFixedItemsForCurrentMonth()" class="text-xs bg-indigo-50 text-indigo-600 hover:bg-indigo-100 font-medium px-3 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95">
+                        <button onclick="applyFixedItemsForCurrentMonth()" class="text-xs bg-indigo-50 text-indigo-600 font-bold px-3 py-2 rounded-xl border-2 border-[#1E1B24] shadow-[2px_2px_0_#1E1B24] flex items-center gap-1.5 transition">
                             <i class="fa-solid fa-rotate"></i> ดึงรายการฟิคประจำเดือน
                         </button>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-gray-100">
-                        <div class="bg-emerald-50/70 rounded-2xl p-3 flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t-2 border-[#1E1B24]">
+                        <div class="bg-emerald-50/70 rounded-2xl p-3 flex items-center gap-3 border-2 border-[#1E1B24]">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-arrow-down"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-[11px] text-emerald-700 font-medium">รายรับรวม</p>
-                                <p id="dash-total-income" class="text-sm font-bold text-emerald-900 truncate">฿0</p>
+                                <p class="text-[11px] font-bold">รายรับรวม</p>
+                                <p id="dash-total-income" class="text-sm font-black truncate">฿0</p>
                             </div>
                         </div>
-                        <div class="bg-rose-50/70 rounded-2xl p-3 flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center shrink-0">
+                        <div class="bg-rose-50/70 rounded-2xl p-3 flex items-center gap-3 border-2 border-[#1E1B24]">
+                            <div class="w-9 h-9 rounded-xl bg-rose-500 flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-arrow-up"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-[11px] text-rose-700 font-medium">รายจ่ายรวม</p>
-                                <p id="dash-total-expense" class="text-sm font-bold text-rose-900 truncate">฿0</p>
+                                <p class="text-[11px] font-bold">รายจ่ายรวม</p>
+                                <p id="dash-total-expense" class="text-sm font-black truncate">฿0</p>
                             </div>
                         </div>
                     </div>
@@ -232,12 +529,12 @@
                 <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
                     <div class="flex justify-between items-center mb-3">
                         <div>
-                            <h3 class="font-bold text-gray-800 text-base flex items-center gap-2">
-                                <i class="fa-solid fa-chart-pie text-indigo-600"></i> แผนแบ่งเงินอัตโนมัติ (%)
+                            <h3 class="font-extrabold text-gray-800 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-chart-pie"></i> แผนแบ่งเงินอัตโนมัติ (%)
                             </h3>
-                            <p class="text-xs text-gray-400">คำนวณจากรายรับรวมของรอบบิลนี้</p>
+                            <p class="text-xs text-gray-500">คำนวณจากรายรับรวมของรอบบิลนี้</p>
                         </div>
-                        <button onclick="openAllocationModal()" class="text-xs text-indigo-600 font-semibold bg-indigo-50 px-3 py-1.5 rounded-xl hover:bg-indigo-100">
+                        <button onclick="openAllocationModal()" class="text-xs font-bold bg-[#FCE181] px-3 py-1.5 rounded-xl border-2 border-[#1E1B24] shadow-[2px_2px_0_#1E1B24]">
                             ปรับสัดส่วน %
                         </button>
                     </div>
@@ -249,28 +546,28 @@
 
                 <!-- สแกนสลิปด่วน & เพิ่มรายการ -->
                 <div class="grid grid-cols-2 gap-3">
-                    <label class="cursor-pointer bg-gradient-to-r from-sky-500 to-blue-600 text-white rounded-2xl p-4 shadow-md hover:shadow-lg transition active:scale-95 flex flex-col items-center justify-center text-center gap-1.5">
+                    <label class="btn-quick-slip cursor-pointer rounded-2xl p-4 transition flex flex-col items-center justify-center text-center gap-1.5">
                         <i class="fa-solid fa-receipt text-2xl"></i>
-                        <span class="font-semibold text-sm">สแกนสลิปโอนเงิน</span>
-                        <span class="text-[10px] text-sky-100">ดึงรูปจากเครื่อง & ส่ง Approve</span>
+                        <span class="font-extrabold text-sm">สแกนสลิปโอนเงิน</span>
+                        <span class="text-[10px] font-semibold">ดึงรูปจากเครื่อง & ส่ง Approve</span>
                         <input type="file" id="slip-file-input" accept="image/*" class="hidden" onchange="handleSlipUpload(event)">
                     </label>
 
-                    <button onclick="openAddTransactionModal()" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl p-4 shadow-md hover:shadow-lg transition active:scale-95 flex flex-col items-center justify-center text-center gap-1.5">
+                    <button onclick="openAddTransactionModal()" class="btn-quick-add rounded-2xl p-4 transition flex flex-col items-center justify-center text-center gap-1.5">
                         <i class="fa-solid fa-plus-circle text-2xl"></i>
-                        <span class="font-semibold text-sm">จดรายการเอง</span>
-                        <span class="text-[10px] text-indigo-100">บันทึกรายรับ / รายจ่าย</span>
+                        <span class="font-extrabold text-sm">จดรายการเอง</span>
+                        <span class="text-[10px] font-semibold">บันทึกรายรับ / รายจ่าย</span>
                     </button>
                 </div>
 
-                <!-- สรุปงบประมาณรายหมวดหมู่ประจำเดือน (ที่ตั้งล่วงหน้าไม่เท่ากันได้) -->
+                <!-- สรุปงบประมาณรายหมวดหมู่ประจำเดือน -->
                 <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
                     <div class="flex justify-between items-center mb-3">
                         <div>
-                            <h3 class="font-bold text-gray-800 text-base">งบประมาณรายหมวด (เดือนนี้)</h3>
-                            <p class="text-xs text-gray-400">ติดตามยอดใช้จ่ายเทียบงบที่ตั้งไว้</p>
+                            <h3 class="font-extrabold text-gray-800 text-base">งบประมาณรายหมวด (เดือนนี้)</h3>
+                            <p class="text-xs text-gray-500">ติดตามยอดใช้จ่ายเทียบงบที่ตั้งไว้</p>
                         </div>
-                        <button onclick="switchTab('budget')" class="text-xs text-indigo-600 font-semibold">ตั้งงบล่วงหน้า &rarr;</button>
+                        <button onclick="switchTab('budget')" class="text-xs font-bold underline">ตั้งงบล่วงหน้า →</button>
                     </div>
                     <div id="dash-category-budgets" class="space-y-3">
                         <!-- Rendered dynamically -->
@@ -284,30 +581,30 @@
                 
                 <!-- Filter Pills -->
                 <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-                    <button onclick="setTxFilter('all')" id="filter-btn-all" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shrink-0 transition">ทั้งหมด</button>
-                    <button onclick="setTxFilter('pending')" id="filter-btn-pending" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-gray-600 border border-gray-200 shrink-0 transition flex items-center gap-1.5">
+                    <button onclick="setTxFilter('all')" id="filter-btn-all" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 shrink-0 transition">ทั้งหมด</button>
+                    <button onclick="setTxFilter('pending')" id="filter-btn-pending" class="px-4 py-2 rounded-xl text-xs font-bold bg-white border-2 border-[#1E1B24] shrink-0 transition flex items-center gap-1.5">
                         รออนุมัติ (Approve) <span id="filter-pending-count" class="bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
                     </button>
-                    <button onclick="setTxFilter('income')" id="filter-btn-income" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-gray-600 border border-gray-200 shrink-0 transition">รายรับ</button>
-                    <button onclick="setTxFilter('expense')" id="filter-btn-expense" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-gray-600 border border-gray-200 shrink-0 transition">รายจ่าย</button>
+                    <button onclick="setTxFilter('income')" id="filter-btn-income" class="px-4 py-2 rounded-xl text-xs font-bold bg-white border-2 border-[#1E1B24] shrink-0 transition">รายรับ</button>
+                    <button onclick="setTxFilter('expense')" id="filter-btn-expense" class="px-4 py-2 rounded-xl text-xs font-bold bg-white border-2 border-[#1E1B24] shrink-0 transition">รายจ่าย</button>
                 </div>
 
                 <!-- แถบเครื่องมืออัปโหลดสลิป / จำลองรับสลิป -->
-                <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="bg-indigo-50 border-2 border-[#1E1B24] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-[3px_3px_0_#1E1B24]">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center shrink-0">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-bold text-indigo-950">ระบบอ่านสลิปอัตโนมัติ</p>
-                            <p class="text-[11px] text-indigo-700">เลือกรูปสลิปเพื่อส่งเข้าคิว Approve</p>
+                            <p class="text-xs font-extrabold">ระบบอ่านสลิปอัตโนมัติ</p>
+                            <p class="text-[11px] font-medium">เลือกรูปสลิปเพื่อส่งเข้าคิว Approve</p>
                         </div>
                     </div>
                     <div class="flex gap-2">
-                        <button onclick="simulateIncomingSlip()" class="text-xs bg-white text-indigo-700 border border-indigo-200 px-3 py-2 rounded-xl font-medium hover:bg-indigo-100 transition active:scale-95">
+                        <button onclick="simulateIncomingSlip()" class="text-xs bg-white border-2 border-[#1E1B24] px-3 py-2 rounded-xl font-bold transition">
                             <i class="fa-solid fa-flask"></i> จำลองสลิปเข้า
                         </button>
-                        <label class="cursor-pointer text-xs bg-indigo-600 text-white px-3 py-2 rounded-xl font-medium hover:bg-indigo-700 transition active:scale-95 flex items-center gap-1">
+                        <label class="cursor-pointer text-xs bg-indigo-600 px-3 py-2 rounded-xl font-bold transition flex items-center gap-1">
                             <i class="fa-solid fa-image"></i> เลือกรูปสลิป
                             <input type="file" accept="image/*" class="hidden" onchange="handleSlipUpload(event)">
                         </label>
@@ -320,34 +617,34 @@
                 </div>
             </section>
 
-            <!-- ================= TAB 3: BUDGET & FIXED ITEMS (ตั้งงบล่วงหน้า & รายการฟิค) ================= -->
+            <!-- ================= TAB 3: BUDGET & FIXED ITEMS ================= -->
             <section id="tab-budget" class="hidden space-y-5">
                 
                 <!-- 1. ตั้งค่างบประมาณรายจ่ายล่วงหน้าแยกแต่ละเดือน -->
                 <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
                     <div class="flex justify-between items-start mb-3">
                         <div>
-                            <h3 class="font-bold text-gray-800 text-base">ตั้งงบรายจ่ายล่วงหน้า (รายเดือน)</h3>
+                            <h3 class="font-extrabold text-gray-800 text-base">ตั้งงบรายจ่ายล่วงหน้า (รายเดือน)</h3>
                             <p class="text-xs text-gray-500">เลือกเดือนล่วงหน้าเพื่อกำหนดงบแต่ละเดือนไม่เท่ากันได้</p>
                         </div>
                     </div>
 
                     <!-- ตัวเลือกเลือกเดือนและปีแบบ Dropdown + ปุ่มคัดลอก -->
-                    <div class="bg-indigo-50/80 border border-indigo-100 rounded-2xl p-3.5 mb-4 space-y-3">
+                    <div class="bg-indigo-50/80 border-2 border-[#1E1B24] rounded-2xl p-3.5 mb-4 space-y-3">
                         <div class="flex items-center justify-between gap-2">
-                            <label for="budget-month-selector" class="text-xs font-bold text-indigo-950 shrink-0 w-[88px] leading-tight">
-                                <i class="fa-solid fa-calendar-days text-indigo-600 mr-1"></i> เลือกรอบเดือน:
+                            <label for="budget-month-selector" class="text-xs font-extrabold shrink-0 w-[88px] leading-tight">
+                                <i class="fa-solid fa-calendar-days mr-1"></i> เลือกรอบเดือน:
                             </label>
-                            <select id="budget-month-selector" onchange="selectBudgetMonthByOffset(this.value)" class="w-[148px] max-w-[55%] flex-none bg-white border border-indigo-200 rounded-xl px-2 py-2 text-[11px] font-bold text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-2xs">
-                                <!-- Options populated dynamically (-6 to +12 months) -->
+                            <select id="budget-month-selector" onchange="selectBudgetMonthByOffset(this.value)" class="w-[148px] max-w-[55%] flex-none bg-white rounded-xl px-2 py-2 text-[11px] font-bold">
+                                <!-- Options populated dynamically -->
                             </select>
                         </div>
 
-                        <div class="flex items-center justify-between pt-2 border-t border-indigo-100/80">
-                            <div class="text-[11px] text-indigo-700">
-                                ยอดงบรวมเดือนนี้: <strong id="budget-month-total-summary" class="text-indigo-950 text-xs">฿0</strong>
+                        <div class="flex items-center justify-between pt-2 border-t-2 border-[#1E1B24]">
+                            <div class="text-[11px] font-semibold">
+                                ยอดงบรวมเดือนนี้: <strong id="budget-month-total-summary" class="text-xs font-black">฿0</strong>
                             </div>
-                            <button onclick="copyPreviousMonthBudgets()" class="text-[11px] bg-amber-500 text-white px-2.5 py-1.5 rounded-xl font-medium hover:bg-amber-600 transition active:scale-95 shadow-2xs">
+                            <button onclick="copyPreviousMonthBudgets()" class="text-[11px] bg-amber-500 px-2.5 py-1.5 rounded-xl font-bold transition shadow-[2px_2px_0_#1E1B24]">
                                 <i class="fa-solid fa-copy"></i> คัดลอกจากเดือนก่อน
                             </button>
                         </div>
@@ -358,16 +655,16 @@
                     </div>
                 </div>
 
-                <!-- 2. ฟิครายรับต่อเดือน (เช่น เงินเดือน) -->
+                <!-- 2. ฟิครายรับต่อเดือน -->
                 <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
                     <div class="flex justify-between items-center mb-3">
                         <div>
-                            <h3 class="font-bold text-gray-800 text-base flex items-center gap-2">
-                                <i class="fa-solid fa-money-bill-wave text-emerald-500"></i> ฟิครายรับประจำเดือน
+                            <h3 class="font-extrabold text-gray-800 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-money-bill-wave"></i> ฟิครายรับประจำเดือน
                             </h3>
-                            <p class="text-xs text-gray-400">เงินเดือน หรือรายได้ประจำทุกเดือน</p>
+                            <p class="text-xs text-gray-500">เงินเดือน หรือรายได้ประจำทุกเดือน</p>
                         </div>
-                        <button onclick="openFixedModal('income')" class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-3 py-1.5 rounded-xl hover:bg-emerald-100">
+                        <button onclick="openFixedModal('income')" class="text-xs bg-emerald-500 font-bold px-3 py-1.5 rounded-xl shadow-[2px_2px_0_#1E1B24]">
                             + เพิ่มฟิครายรับ
                         </button>
                     </div>
@@ -376,16 +673,16 @@
                     </div>
                 </div>
 
-                <!-- 3. ฟิคค่าใช้จ่ายรายเดือน (เช่น ค่าเช่า ค่าเน็ต) -->
+                <!-- 3. ฟิคค่าใช้จ่ายรายเดือน -->
                 <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
                     <div class="flex justify-between items-center mb-3">
                         <div>
-                            <h3 class="font-bold text-gray-800 text-base flex items-center gap-2">
-                                <i class="fa-solid fa-file-invoice-dollar text-rose-500"></i> ฟิคค่าใช้จ่ายประจำเดือน
+                            <h3 class="font-extrabold text-gray-800 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-file-invoice-dollar"></i> ฟิคค่าใช้จ่ายประจำเดือน
                             </h3>
-                            <p class="text-xs text-gray-400">บิลคงที่รายเดือน ค่าห้อง ค่าโทรศัพท์</p>
+                            <p class="text-xs text-gray-500">บิลคงที่รายเดือน ค่าห้อง ค่าโทรศัพท์</p>
                         </div>
-                        <button onclick="openFixedModal('expense')" class="text-xs bg-rose-50 text-rose-700 font-semibold px-3 py-1.5 rounded-xl hover:bg-rose-100">
+                        <button onclick="openFixedModal('expense')" class="text-xs bg-[#F4A8C5] border-2 border-[#1E1B24] font-bold px-3 py-1.5 rounded-xl shadow-[2px_2px_0_#1E1B24]">
                             + เพิ่มฟิครายจ่าย
                         </button>
                     </div>
@@ -396,26 +693,26 @@
 
             </section>
 
-            <!-- ================= TAB 4: SETTINGS (วันตัดรอบ, หมวดหมู่, ฐานข้อมูล & Export) ================= -->
+            <!-- ================= TAB 4: SETTINGS ================= -->
             <section id="tab-settings" class="hidden space-y-5">
                 
-                <!-- 1. ตั้งค่าวันตัดรอบเดือน (Billing Cycle) -->
+                <!-- 1. ตั้งค่าวันตัดรอบเดือน -->
                 <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
-                    <h3 class="font-bold text-gray-800 text-base mb-1 flex items-center gap-2">
-                        <i class="fa-solid fa-calendar-check text-indigo-600"></i> วันตัดรอบเดือน (Billing Cycle)
+                    <h3 class="font-extrabold text-gray-800 text-base mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check"></i> วันตัดรอบเดือน (Billing Cycle)
                     </h3>
                     <p class="text-xs text-gray-500 mb-4">กำหนดวันที่เริ่มต้นรอบบิล เช่น วันที่ 31 (ตัดรอบ 31 มี.ค. - 30 เม.ย.) หรือวันที่ 1</p>
                     
                     <div class="flex items-center gap-3">
                         <div class="flex-1">
-                            <label class="text-xs font-medium text-gray-600 block mb-1">วันที่เริ่มรอบเดือนใหม่</label>
-                            <select id="billing-start-day" onchange="updateBillingCycleDay(this.value)" class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <label class="text-xs font-bold block mb-1">วันที่เริ่มรอบเดือนใหม่</label>
+                            <select id="billing-start-day" onchange="updateBillingCycleDay(this.value)" class="w-full rounded-2xl px-4 py-3 text-sm font-bold">
                                 <!-- Options 1 to 31 populated by JS -->
                             </select>
                         </div>
-                        <div class="flex-1 bg-indigo-50 rounded-2xl p-3 border border-indigo-100">
-                            <p class="text-[11px] text-indigo-600 font-medium">ตัวอย่างรอบบิลปัจจุบัน</p>
-                            <p id="settings-cycle-preview" class="text-xs font-bold text-indigo-950 mt-0.5">31 มี.ค. - 30 เม.ย.</p>
+                        <div class="flex-1 bg-indigo-50 rounded-2xl p-3 border-2 border-[#1E1B24]">
+                            <p class="text-[11px] font-bold">ตัวอย่างรอบบิลปัจจุบัน</p>
+                            <p id="settings-cycle-preview" class="text-xs font-black mt-0.5">31 มี.ค. - 30 เม.ย.</p>
                         </div>
                     </div>
                 </div>
@@ -424,12 +721,12 @@
                 <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
                     <div class="flex justify-between items-center mb-3">
                         <div>
-                            <h3 class="font-bold text-gray-800 text-base flex items-center gap-2">
-                                <i class="fa-solid fa-tags text-indigo-600"></i> หมวดหมู่รายรับ - รายจ่าย
+                            <h3 class="font-extrabold text-gray-800 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-tags"></i> หมวดหมู่รายรับ - รายจ่าย
                             </h3>
-                            <p class="text-xs text-gray-400">เพิ่มหรือลบหมวดหมู่ได้ตามต้องการ</p>
+                            <p class="text-xs text-gray-500">เพิ่มหรือลบหมวดหมู่ได้ตามต้องการ</p>
                         </div>
-                        <button onclick="openCategoryModal()" class="text-xs bg-indigo-600 text-white font-semibold px-3 py-2 rounded-xl hover:bg-indigo-700 transition">
+                        <button onclick="openCategoryModal()" class="text-xs bg-indigo-600 font-bold px-3 py-2 rounded-xl shadow-[2px_2px_0_#1E1B24] transition">
                             + เพิ่มหมวดหมู่
                         </button>
                     </div>
@@ -438,30 +735,30 @@
                     </div>
                 </div>
 
-                <!-- 3. ฐานข้อมูลระยะยาว & ส่งออกข้อมูล (Export / Backup) -->
+                <!-- 3. ฐานข้อมูลระยะยาว & ส่งออกข้อมูล -->
                 <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 space-y-3">
                     <div>
-                        <h3 class="font-bold text-gray-800 text-base flex items-center gap-2">
-                            <i class="fa-solid fa-database text-indigo-600"></i> ฐานข้อมูลและส่งออกข้อมูล
+                        <h3 class="font-extrabold text-gray-800 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-database"></i> ฐานข้อมูลและส่งออกข้อมูล
                         </h3>
                         <p class="text-xs text-gray-500">ข้อมูลถูกบันทึกถาวรในฐานข้อมูลบนอุปกรณ์ของคุณ สามารถส่งออกเป็น Excel (CSV) หรือสำรองไฟล์ได้</p>
                     </div>
 
-                    <div class="bg-gray-50 rounded-2xl p-3 flex justify-between items-center text-xs">
-                        <span class="text-gray-600">จำนวนรายการทั้งหมดในฐานข้อมูล:</span>
-                        <span id="db-total-records" class="font-bold text-indigo-600 text-sm">0 รายการ</span>
+                    <div class="bg-gray-50 rounded-2xl p-3 border-2 border-[#1E1B24] flex justify-between items-center text-xs">
+                        <span class="font-bold">จำนวนรายการทั้งหมดในฐานข้อมูล:</span>
+                        <span id="db-total-records" class="font-black text-sm">0 รายการ</span>
                     </div>
 
                     <div class="grid grid-cols-1 gap-2.5 pt-1">
-                        <button onclick="exportToCSV()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-2xl text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-98">
+                        <button onclick="exportToCSV()" class="w-full bg-emerald-600 font-extrabold py-3 px-4 rounded-2xl text-sm flex items-center justify-center gap-2 shadow-[3px_3px_0_#1E1B24] transition">
                             <i class="fa-solid fa-file-excel text-lg"></i> ส่งออกข้อมูลเป็น CSV (Excel / Sheets)
                         </button>
                         
                         <div class="grid grid-cols-2 gap-2.5">
-                            <button onclick="backupJSON()" class="bg-gray-800 hover:bg-gray-900 text-white font-medium py-2.5 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5 transition">
+                            <button onclick="backupJSON()" class="bg-gray-800 font-bold py-2.5 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5 shadow-[2px_2px_0_#1E1B24] transition">
                                 <i class="fa-solid fa-download"></i> สำรองฐานข้อมูล (JSON)
                             </button>
-                            <label class="cursor-pointer bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium py-2.5 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5 transition">
+                            <label class="cursor-pointer bg-white border-2 border-[#1E1B24] font-bold py-2.5 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5 shadow-[2px_2px_0_#1E1B24] transition">
                                 <i class="fa-solid fa-upload"></i> กู้คืนฐานข้อมูล
                                 <input type="file" accept=".json" class="hidden" onchange="restoreJSON(event)">
                             </label>
@@ -472,43 +769,38 @@
             </section>
         </main>
 
-        <!-- Bottom Navigation Bar (Mobile App Style) -->
-        <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-gray-200 px-2 py-2 flex justify-around items-center z-40 rounded-t-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
-            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-indigo-600 font-semibold transition">
+        <!-- Bottom Navigation Bar -->
+        <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto px-3 py-2.5 flex justify-around items-center z-40 rounded-t-2xl">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" title="ภาพรวม" aria-label="ภาพรวม" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-xl text-indigo-600 font-bold transition">
                 <i class="fa-solid fa-house text-lg"></i>
-                <span class="text-[11px]">ภาพรวม</span>
             </button>
-            <button onclick="switchTab('transactions')" id="nav-transactions" class="nav-btn relative flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-gray-400 hover:text-gray-600 transition">
+            <button onclick="switchTab('transactions')" id="nav-transactions" title="รายการและสลิป" aria-label="รายการและสลิป" class="nav-btn relative flex flex-col items-center gap-1 py-1 px-4 rounded-xl transition">
                 <i class="fa-solid fa-receipt text-lg"></i>
-                <span class="text-[11px]">รายการ/สลิป</span>
-                <span id="nav-pending-dot" class="hidden absolute top-1 right-3 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+                <span id="nav-pending-dot" class="hidden absolute top-1.5 right-3 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-[#1E1B24]"></span>
             </button>
-            <button onclick="switchTab('budget')" id="nav-budget" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-gray-400 hover:text-gray-600 transition">
+            <button onclick="switchTab('budget')" id="nav-budget" title="แผนงบและรายการประจำ" aria-label="แผนงบและรายการประจำ" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-xl transition">
                 <i class="fa-solid fa-sliders text-lg"></i>
-                <span class="text-[11px]">แผนงบ/ฟิค</span>
             </button>
-            <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-gray-400 hover:text-gray-600 transition">
+            <button onclick="switchTab('settings')" id="nav-settings" title="ตั้งค่า" aria-label="ตั้งค่า" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-xl transition">
                 <i class="fa-solid fa-gear text-lg"></i>
-                <span class="text-[11px]">ตั้งค่า</span>
             </button>
         </nav>
 
         <!-- ================= MODALS & OVERLAYS ================= -->
 
-        <!-- 1. Modal เพิ่ม/แก้ไขรายการ (และหน้าจอ Approve สลิป) -->
-        <div id="modal-transaction" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 max-h-[90vh] overflow-y-auto shadow-2xl animate-slide-up">
+        <!-- 1. Modal เพิ่ม/แก้ไขรายการ -->
+        <div id="modal-transaction" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 max-h-[90vh] overflow-y-auto border-2 border-[#1E1B24] shadow-[0_-4px_0_#1E1B24]">
                 <div class="flex justify-between items-center mb-4">
-                    <h3 id="tx-modal-title" class="font-bold text-lg text-gray-900">บันทึกรายการใหม่</h3>
-                    <button onclick="closeModal('modal-transaction')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center hover:bg-gray-200">
+                    <h3 id="tx-modal-title" class="font-extrabold text-lg">บันทึกรายการใหม่</h3>
+                    <button onclick="closeModal('modal-transaction')" class="w-8 h-8 rounded-full bg-gray-100 border-2 border-[#1E1B24] flex items-center justify-center">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
 
-                <!-- แสดงรูปภาพสลิปถ้ามี -->
-                <div id="tx-slip-preview-box" class="hidden mb-4 bg-gray-100 rounded-2xl p-3 text-center">
-                    <p class="text-xs font-semibold text-indigo-700 mb-2"><i class="fa-solid fa-magnifying-glass"></i> ตรวจสอบข้อมูลจากสลิปก่อนกดอนุมัติ</p>
-                    <img id="tx-slip-image" src="" alt="Slip Preview" class="max-h-44 mx-auto rounded-xl shadow-sm object-contain">
+                <div id="tx-slip-preview-box" class="hidden mb-4 bg-gray-100 rounded-2xl p-3 text-center border-2 border-[#1E1B24]">
+                    <p class="text-xs font-bold mb-2"><i class="fa-solid fa-magnifying-glass"></i> ตรวจสอบข้อมูลจากสลิปก่อนกดอนุมัติ</p>
+                    <img id="tx-slip-image" src="" alt="Slip Preview" class="max-h-44 mx-auto rounded-xl border-2 border-[#1E1B24] object-contain">
                     <p id="tx-ocr-raw" class="text-[10px] text-gray-500 mt-2 line-clamp-2"></p>
                 </div>
 
@@ -516,45 +808,42 @@
                     <input type="hidden" id="tx-id">
                     <input type="hidden" id="tx-status" value="approved">
 
-                    <!-- ประเภท รายรับ / รายจ่าย -->
-                    <div class="grid grid-cols-2 gap-2 bg-gray-100 p-1 rounded-2xl">
-                        <button type="button" id="btn-type-expense" onclick="setTxFormType('expense')" class="py-2.5 rounded-xl text-sm font-bold bg-rose-500 text-white shadow-xs transition">รายจ่าย</button>
-                        <button type="button" id="btn-type-income" onclick="setTxFormType('income')" class="py-2.5 rounded-xl text-sm font-bold text-gray-600 transition">รายรับ</button>
+                    <div class="grid grid-cols-2 gap-2 bg-gray-100 p-1.5 rounded-2xl border-2 border-[#1E1B24]">
+                        <button type="button" id="btn-type-expense" onclick="setTxFormType('expense')" class="py-2.5 rounded-xl text-sm font-extrabold bg-rose-500 text-white transition">รายจ่าย</button>
+                        <button type="button" id="btn-type-income" onclick="setTxFormType('income')" class="py-2.5 rounded-xl text-sm font-extrabold transition">รายรับ</button>
                     </div>
                     <input type="hidden" id="tx-type" value="expense">
 
                     <div>
-                        <label class="text-xs font-semibold text-gray-600 block mb-1">จำนวนเงิน (บาท)</label>
-                        <input type="number" step="0.01" id="tx-amount" required placeholder="0.00" class="w-full text-2xl font-bold text-gray-900 bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label class="text-xs font-bold block mb-1">จำนวนเงิน (บาท)</label>
+                        <input type="number" step="0.01" id="tx-amount" required placeholder="0.00" class="w-full text-2xl font-black rounded-2xl px-4 py-3">
                     </div>
 
                     <div>
-                        <label class="text-xs font-semibold text-gray-600 block mb-1">ชื่อรายการ / ผู้รับโอน</label>
-                        <input type="text" id="tx-title" required placeholder="เช่น ค่าอาหารกลางวัน, โอนจ่ายค่าของ" class="w-full text-sm bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label class="text-xs font-bold block mb-1">ชื่อรายการ / ผู้รับโอน</label>
+                        <input type="text" id="tx-title" required placeholder="เช่น ค่าอาหารกลางวัน, โอนจ่ายค่าของ" class="w-full text-sm rounded-2xl px-4 py-3">
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="text-xs font-semibold text-gray-600 block mb-1">หมวดหมู่</label>
-                            <select id="tx-category" required class="w-full text-sm bg-gray-50 border border-gray-200 rounded-2xl px-3 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <label class="text-xs font-bold block mb-1">หมวดหมู่</label>
+                            <select id="tx-category" required class="w-full text-sm rounded-2xl px-3 py-3 font-semibold">
                             </select>
                         </div>
                         <div>
-                            <label class="text-xs font-semibold text-gray-600 block mb-1">วันที่ทำรายการ</label>
-                            <input type="date" id="tx-date" required class="w-full text-sm bg-gray-50 border border-gray-200 rounded-2xl px-3 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <label class="text-xs font-bold block mb-1">วันที่ทำรายการ</label>
+                            <input type="date" id="tx-date" required class="w-full text-sm rounded-2xl px-3 py-3 font-semibold">
                         </div>
                     </div>
 
-                    <!-- ระบุก้อนเงินตามแผนจัดสรร % (เฉพาะรายจ่าย) -->
                     <div id="tx-bucket-wrapper">
-                        <label class="text-xs font-semibold text-gray-600 block mb-1">หักจากก้อนเงิน (แผนจัดสรร %)</label>
-                        <select id="tx-bucket" class="w-full text-sm bg-gray-50 border border-gray-200 rounded-2xl px-3 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                            <!-- Populated by JS -->
+                        <label class="text-xs font-bold block mb-1">หักจากก้อนเงิน (แผนจัดสรร %)</label>
+                        <select id="tx-bucket" class="w-full text-sm rounded-2xl px-3 py-3 font-semibold">
                         </select>
                     </div>
 
                     <div class="pt-2 flex gap-2">
-                        <button type="submit" id="tx-submit-btn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-2xl shadow-md transition active:scale-98">
+                        <button type="submit" id="tx-submit-btn" class="flex-1 bg-indigo-600 font-extrabold py-3.5 rounded-2xl shadow-[3px_3px_0_#1E1B24] transition">
                             บันทึกรายการ
                         </button>
                     </div>
@@ -563,62 +852,62 @@
         </div>
 
         <!-- 2. Modal ปรับสัดส่วนแผนการใช้เงิน % -->
-        <div id="modal-allocation" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl">
+        <div id="modal-allocation" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 border-2 border-[#1E1B24] shadow-[0_-4px_0_#1E1B24]">
                 <div class="flex justify-between items-center mb-3">
-                    <h3 class="font-bold text-lg text-gray-900">กำหนดสัดส่วนแผนการใช้เงิน (%)</h3>
-                    <button onclick="closeModal('modal-allocation')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center">
+                    <h3 class="font-extrabold text-lg">กำหนดสัดส่วนแผนการใช้เงิน (%)</h3>
+                    <button onclick="closeModal('modal-allocation')" class="w-8 h-8 rounded-full bg-gray-100 border-2 border-[#1E1B24] flex items-center justify-center">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
                 <p class="text-xs text-gray-500 mb-4">ผลรวมของทุกก้อนควรเท่ากับ 100% ระบบจะแบ่งเงินจากรายรับรวมให้อัตโนมัติ</p>
                 
                 <div id="allocation-form-list" class="space-y-3 mb-3">
-                    <!-- Populated by JS -->
                 </div>
-                <button type="button" onclick="addAllocationRow()" class="w-full border border-dashed border-[#8DAC50] text-[#8DAC50] hover:bg-[#8DAC50]/10 font-semibold text-sm py-2.5 rounded-xl mb-4">
+                <button type="button" onclick="addAllocationRow()" class="w-full border-2 border-dashed border-[#1E1B24] bg-[#DDF7D0] font-extrabold text-sm py-2.5 rounded-xl mb-4">
                     <i class="fa-solid fa-plus mr-1"></i> เพิ่มสัดส่วน
                 </button>
 
-                <div class="flex justify-between items-center bg-gray-100 px-4 py-2.5 rounded-xl mb-4">
-                    <span class="text-xs font-semibold text-gray-600">สัดส่วนรวมทั้งหมด:</span>
-                    <span id="allocation-total-percent" class="text-sm font-bold text-emerald-600">100%</span>
+                <div class="flex justify-between items-center bg-gray-100 px-4 py-2.5 rounded-xl border-2 border-[#1E1B24] mb-4">
+                    <span class="text-xs font-bold">สัดส่วนรวมทั้งหมด:</span>
+                    <span id="allocation-total-percent" class="text-sm font-black text-emerald-600">100%</span>
                 </div>
 
-                <button onclick="saveAllocationSettings()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-2xl shadow-md">
+                <button onclick="saveAllocationSettings()" class="w-full bg-indigo-600 font-extrabold py-3.5 rounded-2xl shadow-[3px_3px_0_#1E1B24]">
                     บันทึกแผนการแบ่งเงิน
                 </button>
             </div>
         </div>
 
         <!-- 3. Modal เพิ่มฟิครายรับ / ฟิครายจ่ายประจำเดือน -->
-        <div id="modal-fixed" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl">
+        <div id="modal-fixed" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 border-2 border-[#1E1B24] shadow-[0_-4px_0_#1E1B24]">
                 <div class="flex justify-between items-center mb-4">
-                    <h3 id="fixed-modal-title" class="font-bold text-lg text-gray-900">เพิ่มรายการฟิคประจำเดือน</h3>
-                    <button onclick="closeModal('modal-fixed')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center">
+                    <h3 id="fixed-modal-title" class="font-extrabold text-lg">เพิ่มรายการฟิคประจำเดือน</h3>
+                    <button onclick="closeModal('modal-fixed')" class="w-8 h-8 rounded-full bg-gray-100 border-2 border-[#1E1B24] flex items-center justify-center">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
                 <form onsubmit="saveFixedItem(event)" class="space-y-4">
                     <input type="hidden" id="fixed-type" value="income">
+                    <input type="hidden" id="fixed-id" value="">
                     <div>
-                        <label class="text-xs font-semibold text-gray-600 block mb-1">ชื่อรายการ (เช่น เงินเดือน, ค่าเช่าคอนโด)</label>
-                        <input type="text" id="fixed-title" required class="w-full text-sm bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3">
+                        <label class="text-xs font-bold block mb-1">ชื่อรายการ (เช่น เงินเดือน, ค่าเช่าคอนโด)</label>
+                        <input type="text" id="fixed-title" required class="w-full text-sm rounded-2xl px-4 py-3">
                     </div>
                     <div>
-                        <label class="text-xs font-semibold text-gray-600 block mb-1">จำนวนเงินต่อเดือน (บาท)</label>
-                        <input type="number" step="0.01" id="fixed-amount" required class="w-full text-lg font-bold bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3">
+                        <label class="text-xs font-bold block mb-1">จำนวนเงินต่อเดือน (บาท)</label>
+                        <input type="number" step="0.01" id="fixed-amount" required class="w-full text-lg font-black rounded-2xl px-4 py-3">
                     </div>
                     <div>
-                        <label class="text-xs font-semibold text-gray-600 block mb-1">หมวดหมู่</label>
-                        <select id="fixed-category" required class="w-full text-sm bg-gray-50 border border-gray-200 rounded-2xl px-3 py-3"></select>
+                        <label class="text-xs font-bold block mb-1">หมวดหมู่</label>
+                        <select id="fixed-category" required class="w-full text-sm rounded-2xl px-3 py-3 font-semibold"></select>
                     </div>
                     <div id="fixed-bucket-box">
-                        <label class="text-xs font-semibold text-gray-600 block mb-1">ก้อนเงินที่หัก</label>
-                        <select id="fixed-bucket" class="w-full text-sm bg-gray-50 border border-gray-200 rounded-2xl px-3 py-3"></select>
+                        <label class="text-xs font-bold block mb-1">ก้อนเงินที่หัก</label>
+                        <select id="fixed-bucket" class="w-full text-sm rounded-2xl px-3 py-3 font-semibold"></select>
                     </div>
-                    <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-3.5 rounded-2xl shadow-md">
+                    <button type="submit" class="w-full bg-indigo-600 font-extrabold py-3.5 rounded-2xl shadow-[3px_3px_0_#1E1B24]">
                         บันทึกข้อมูลประจำเดือน
                     </button>
                 </form>
@@ -626,42 +915,39 @@
         </div>
 
         <!-- 4. Modal เพิ่มหมวดหมู่ใหม่ -->
-        <div id="modal-category" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl">
+        <div id="modal-category" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 border-2 border-[#1E1B24] shadow-[0_-4px_0_#1E1B24]">
                 <div class="flex justify-between items-center mb-4">
-                    <h3 class="font-bold text-lg text-gray-900">เพิ่มหมวดหมู่ใหม่</h3>
-                    <button onclick="closeModal('modal-category')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center">
+                    <h3 class="font-extrabold text-lg">เพิ่มหมวดหมู่ใหม่</h3>
+                    <button onclick="closeModal('modal-category')" class="w-8 h-8 rounded-full bg-gray-100 border-2 border-[#1E1B24] flex items-center justify-center">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
                 <form onsubmit="saveCategory(event)" class="space-y-4">
                     <div>
-                        <label class="text-xs font-semibold text-gray-600 block mb-1">ประเภทหมวดหมู่</label>
-                        <select id="cat-type" class="w-full text-sm bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3">
+                        <label class="text-xs font-bold block mb-1">ประเภทหมวดหมู่</label>
+                        <select id="cat-type" class="w-full text-sm rounded-2xl px-4 py-3 font-semibold">
                             <option value="expense">รายจ่าย (Expense)</option>
                             <option value="income">รายรับ (Income)</option>
                         </select>
                     </div>
                     <div>
-                        <label class="text-xs font-semibold text-gray-600 block mb-1">ชื่อหมวดหมู่</label>
-                        <input type="text" id="cat-name" required placeholder="เช่น ค่ากาแฟ, สัตว์เลี้ยง, โบนัส" class="w-full text-sm bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3">
+                        <label class="text-xs font-bold block mb-1">ชื่อหมวดหมู่</label>
+                        <input type="text" id="cat-name" required placeholder="เช่น ค่ากาแฟ, สัตว์เลี้ยง, โบนัส" class="w-full text-sm rounded-2xl px-4 py-3">
                     </div>
                     <div>
-                        <label class="text-xs font-semibold text-gray-600 block mb-1">เลือกไอคอน</label>
-                        <select id="cat-icon" class="w-full text-sm bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3">
-                            <option value="fa-utensils">อาหารและเครื่องดื่ม</option>
-                            <option value="fa-bag-shopping">ช้อปปิ้ง</option>
-                            <option value="fa-car">เดินทาง / น้ำมัน</option>
-                            <option value="fa-house">ที่อยู่อาศัย / ค่าน้ำไฟ</option>
-                            <option value="fa-heart-pulse">สุขภาพ / ประกัน</option>
-                            <option value="fa-gamepad">บันเทิง / ท่องเที่ยว</option>
-                            <option value="fa-piggy-bank">เงินออม / ลงทุน</option>
-                            <option value="fa-briefcase">เงินเดือน / รายได้เสริม</option>
-                            <option value="fa-paw">สัตว์เลี้ยง</option>
-                            <option value="fa-tag">อื่นๆ</option>
+                        <label class="text-xs font-bold block mb-1">เลือกไอคอน</label>
+                        <select id="cat-icon" class="w-full text-sm rounded-2xl px-4 py-3 font-semibold">
+                            <optgroup label="ทั่วไป"><option value="fa-tag">🏷️ ทั่วไป</option><option value="fa-star">⭐ สิ่งพิเศษ</option><option value="fa-heart">💗 ของที่ชอบ</option><option value="fa-gift">🎁 ของขวัญ</option><option value="fa-wallet">👛 กระเป๋าเงิน</option><option value="fa-coins">🪙 เหรียญ</option><option value="fa-sack-dollar">💰 เงิน</option><option value="fa-credit-card">💳 บัตร</option></optgroup>
+                            <optgroup label="อาหารและเครื่องดื่ม"><option value="fa-utensils">🍽️ อาหาร</option><option value="fa-mug-hot">☕ กาแฟ</option><option value="fa-burger">🍔 เบอร์เกอร์</option><option value="fa-pizza-slice">🍕 พิซซ่า</option><option value="fa-cake-candles">🍰 ขนม</option><option value="fa-ice-cream">🍦 ไอศกรีม</option><option value="fa-apple-whole">🍎 ผลไม้</option><option value="fa-bottle-water">🧴 เครื่องดื่ม</option></optgroup>
+                            <optgroup label="สัตว์เลี้ยง"><option value="fa-paw">🐾 สัตว์เลี้ยง</option><option value="fa-cat">🐱 แมว</option><option value="fa-dog">🐶 สุนัข</option><option value="fa-fish">🐟 ปลา</option><option value="fa-dove">🕊️ นก</option><option value="fa-bone">🦴 อาหารสัตว์</option><option value="fa-shield-heart">💖 ดูแลสัตว์เลี้ยง</option></optgroup>
+                            <optgroup label="ท่องเที่ยวและเดินทาง"><option value="fa-plane">✈️ เครื่องบิน</option><option value="fa-plane-departure">🛫 ท่องเที่ยว</option><option value="fa-suitcase-rolling">🧳 กระเป๋าเดินทาง</option><option value="fa-map-location-dot">🗺️ แผนที่</option><option value="fa-camera">📷 ถ่ายภาพ</option><option value="fa-hotel">🏨 โรงแรม</option><option value="fa-mountain-sun">🏔️ ธรรมชาติ</option><option value="fa-compass">🧭 ผจญภัย</option><option value="fa-car">🚗 รถยนต์</option><option value="fa-bus">🚌 รถโดยสาร</option><option value="fa-train">🚆 รถไฟ</option><option value="fa-gas-pump">⛽ น้ำมัน</option></optgroup>
+                            <optgroup label="บ้านและไลฟ์สไตล์"><option value="fa-house">🏠 บ้าน</option><option value="fa-couch">🛋️ เฟอร์นิเจอร์</option><option value="fa-lightbulb">💡 ค่าไฟ</option><option value="fa-droplet">💧 ค่าน้ำ</option><option value="fa-wifi">📶 อินเทอร์เน็ต</option><option value="fa-shirt">👕 เสื้อผ้า</option><option value="fa-bag-shopping">🛍️ ช้อปปิ้ง</option><option value="fa-spa">🧖 ดูแลตัวเอง</option></optgroup>
+                            <optgroup label="สุขภาพและกิจกรรม"><option value="fa-heart-pulse">❤️ สุขภาพ</option><option value="fa-hospital">🏥 โรงพยาบาล</option><option value="fa-pills">💊 ยา</option><option value="fa-dumbbell">🏋️ ฟิตเนส</option><option value="fa-bicycle">🚲 ปั่นจักรยาน</option><option value="fa-gamepad">🎮 เกม</option><option value="fa-film">🎬 ภาพยนตร์</option><option value="fa-music">🎵 ดนตรี</option><option value="fa-book">📚 หนังสือ</option><option value="fa-graduation-cap">🎓 การศึกษา</option></optgroup>
+                            <optgroup label="งานและเทคโนโลยี"><option value="fa-briefcase">💼 เงินเดือน / งาน</option><option value="fa-laptop">💻 คอมพิวเตอร์</option><option value="fa-mobile-screen">📱 โทรศัพท์</option><option value="fa-chart-line">📈 การลงทุน</option><option value="fa-piggy-bank">🐷 เงินออม</option><option value="fa-calendar-check">🗓️ รายเดือน</option><option value="fa-bolt">⚡ ค่าใช้จ่ายอื่น</option></optgroup>
                         </select>
                     </div>
-                    <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-3.5 rounded-2xl shadow-md">
+                    <button type="submit" class="w-full bg-indigo-600 font-extrabold py-3.5 rounded-2xl shadow-[3px_3px_0_#1E1B24]">
                         สร้างหมวดหมู่
                     </button>
                 </form>
@@ -669,54 +955,50 @@
         </div>
 
         <!-- Loading Overlay สำหรับ OCR สแกนสลิป -->
-        <div id="ocr-loading" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex flex-col items-center justify-center text-white p-6 text-center">
-            <div class="w-16 h-16 border-4 border-indigo-400 border-t-white rounded-full animate-spin mb-4"></div>
-            <h4 class="font-bold text-lg">กำลังอ่านข้อมูลจากสลิป...</h4>
-            <p id="ocr-status-text" class="text-xs text-indigo-200 mt-1">ระบบกำลังสกัดยอดเงินและรายละเอียดรายการ</p>
+        <div id="ocr-loading" class="hidden fixed inset-0 bg-black/70 z-50 flex flex-col items-center justify-center text-white p-6 text-center">
+            <div class="w-16 h-16 border-4 border-[#FCE181] border-t-white rounded-full animate-spin mb-4"></div>
+            <h4 class="font-extrabold text-lg">กำลังอ่านข้อมูลจากสลิป...</h4>
+            <p id="ocr-status-text" class="text-xs text-gray-200 mt-1">ระบบกำลังสกัดยอดเงินและรายละเอียดรายการ</p>
         </div>
 
-        <!-- Custom Toast Notification (แทน alert) -->
+        <!-- Custom Toast Notification -->
         <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
 
     </div>
 
     <script>
         // ============================================================================
-        // 1. STATE & LOCALSTORAGE DATABASE INITIALIZATION (ฐานข้อมูลระยะยาวในเครื่อง)
+        // 1. STATE & LOCALSTORAGE DATABASE INITIALIZATION
         // ============================================================================
         const DB_KEY = 'smartbudget_th_db_v1';
 
         const defaultState = {
-            billingStartDay: 31, // ค่าเริ่มต้นตามตัวอย่างผู้ใช้ (เช่น 31 มีนาคม - 30 เมษายน)
+            billingStartDay: 31,
             categories: [
-                { id: 'cat_salary', name: 'เงินเดือน', type: 'income', icon: 'fa-briefcase', color: 'bg-emerald-100 text-emerald-600' },
-                { id: 'cat_freelance', name: 'รายได้เสริม', type: 'income', icon: 'fa-coins', color: 'bg-teal-100 text-teal-600' },
-                { id: 'cat_food', name: 'ค่าอาหาร', type: 'expense', icon: 'fa-utensils', color: 'bg-orange-100 text-orange-600' },
-                { id: 'cat_shopping', name: 'ค่าช้อปปิ้ง', type: 'expense', icon: 'fa-bag-shopping', color: 'bg-pink-100 text-pink-600' },
-                { id: 'cat_bills', name: 'ค่าบิล/รายเดือน', type: 'expense', icon: 'fa-house', color: 'bg-blue-100 text-blue-600' },
-                { id: 'cat_transport', name: 'ค่าเดินทาง', type: 'expense', icon: 'fa-car', color: 'bg-indigo-100 text-indigo-600' },
-                { id: 'cat_saving', name: 'เงินออม/ลงทุน', type: 'expense', icon: 'fa-piggy-bank', color: 'bg-purple-100 text-purple-600' }
+                { id: 'cat_salary', name: 'เงินเดือน', type: 'income', icon: 'fa-briefcase', color: 'bg-[#B9E8A2] text-[#1E1B24]' },
+                { id: 'cat_freelance', name: 'รายได้เสริม', type: 'income', icon: 'fa-coins', color: 'bg-[#9AD7F5] text-[#1E1B24]' },
+                { id: 'cat_food', name: 'ค่าอาหาร', type: 'expense', icon: 'fa-utensils', color: 'bg-[#F6A67E] text-[#1E1B24]' },
+                { id: 'cat_shopping', name: 'ค่าช้อปปิ้ง', type: 'expense', icon: 'fa-bag-shopping', color: 'bg-[#F4A8C5] text-[#1E1B24]' },
+                { id: 'cat_bills', name: 'ค่าบิล/รายเดือน', type: 'expense', icon: 'fa-house', color: 'bg-[#9AD7F5] text-[#1E1B24]' },
+                { id: 'cat_transport', name: 'ค่าเดินทาง', type: 'expense', icon: 'fa-car', color: 'bg-[#FCE181] text-[#1E1B24]' },
+                { id: 'cat_saving', name: 'เงินออม/ลงทุน', type: 'expense', icon: 'fa-piggy-bank', color: 'bg-[#A98BEF] text-[#1E1B24]' }
             ],
-            // แผนการจัดสรรเงินรายเดือน (Allocation Plan)
             allocations: [
-                { id: 'bucket_expense', name: 'เงินใช้จ่ายทั่วไป', percent: 75, color: 'bg-indigo-500' },
-                { id: 'bucket_saving', name: 'เงินออม', percent: 10, color: 'bg-emerald-500' },
-                { id: 'bucket_invest', name: 'ลงทุน', percent: 15, color: 'bg-amber-500' }
+                { id: 'bucket_expense', name: 'เงินใช้จ่ายทั่วไป', percent: 75, color: 'bg-[#A98BEF]' },
+                { id: 'bucket_saving', name: 'เงินออม', percent: 10, color: 'bg-[#B9E8A2]' },
+                { id: 'bucket_invest', name: 'ลงทุน', percent: 15, color: 'bg-[#FCE181]' }
             ],
-            // ฟิครายรับ-รายจ่ายประจำเดือน
             fixedItems: [
                 { id: 'fix_1', type: 'income', title: 'เงินเดือนประจำ', amount: 35000, categoryId: 'cat_salary', bucketId: 'bucket_expense' },
                 { id: 'fix_2', type: 'expense', title: 'ค่าอินเทอร์เน็ต & มือถือ', amount: 899, categoryId: 'cat_bills', bucketId: 'bucket_expense' },
                 { id: 'fix_3', type: 'expense', title: 'โอนเข้าพอร์ตออมหุ้น/กองทุน', amount: 5250, categoryId: 'cat_saving', bucketId: 'bucket_invest' }
             ],
-            // งบประมาณรายจ่ายล่วงหน้าแยกแต่ละเดือน (Key: 'YYYY-MM', Value: { categoryId: amount })
             monthlyBudgets: {},
-            // รายการธุรกรรมทั้งหมด (ทั้ง approved และ pending รออนุมัติ)
             transactions: []
         };
 
         let db = loadDatabase();
-        let currentMonthOffset = 0; // 0 = รอบบิลปัจจุบัน, -1 = เดือนก่อน, +1 = เดือนหน้า
+        let currentMonthOffset = 0;
         let currentTxFilter = 'all';
 
         let appLanguage = localStorage.getItem('mymoneyyy_language') || 'th';
@@ -728,7 +1010,7 @@
             'สแกนสลิปโอนเงิน':'Scan transfer slip','ดึงรูปจากเครื่อง & ส่ง Approve':'Choose image & submit for approval',
             'จดรายการเอง':'Add transaction','บันทึกรายรับ / รายจ่าย':'Record income / expenses',
             'งบประมาณรายหมวด (เดือนนี้)':'Category budgets (this month)','ติดตามยอดใช้จ่ายเทียบงบที่ตั้งไว้':'Track spending against your budget',
-            'ตั้งงบล่วงหน้า &rarr;':'Set budgets in advance →','ทั้งหมด':'All','รออนุมัติ (Approve)':'Pending approval',
+            'ตั้งงบล่วงหน้า →':'Set budgets in advance →','ทั้งหมด':'All','รออนุมัติ (Approve)':'Pending approval',
             'รายรับ':'Income','รายจ่าย':'Expense','ระบบอ่านสลิปอัตโนมัติ':'Automatic slip reader',
             'เลือกรูปสลิปเพื่อส่งเข้าคิว Approve':'Choose a slip image to submit for approval',
             'จำลองสลิปเข้า':'Simulate incoming slip','เลือกรูปสลิป':'Choose slip image',
@@ -757,8 +1039,14 @@
             'ประเภทหมวดหมู่':'Category type','รายจ่าย (Expense)':'Expense','รายรับ (Income)':'Income',
             'ชื่อหมวดหมู่':'Category name','เลือกไอคอน':'Choose icon','สร้างหมวดหมู่':'Create category',
             'กำลังอ่านข้อมูลจากสลิป...':'Reading slip...','รายการสลิปรออนุมัติ':'Slips pending approval',
-            'รอบบิล:':'Billing cycle:'
+            'ฝันใต้ดวงดาว':'Dream under the stars','เก็บช่วงเวลาดีๆ':'Collect the little moments',
+            'แก้ไข':'Edit','แก้ไขก่อน':'Edit first','ปฏิเสธ':'Reject','อนุมัติ (Approve)':'Approve',
+            'ยังไม่ได้ตั้งงบรายหมวดสำหรับเดือนนี้':'No category budgets set for this month','ตั้งงบเลย':'Set budget now',
+            'ไม่มีรายการในหมวดนี้':'No transactions in this category','กดสแกนสลิปหรือเพิ่มรายการใหม่ได้เลย':'Scan a slip or add a new transaction',
+            'ยังไม่มีฟิครายรับประจำ':'No fixed monthly income yet','ยังไม่มีฟิคค่าใช้จ่ายประจำ':'No fixed monthly expenses yet',
+            '/ เดือน':'/ month'
         };
+
         function translateTextNode(node) {
             if (node.nodeType === Node.TEXT_NODE) {
                 const original = node.nodeValue;
@@ -773,19 +1061,32 @@
                 Array.from(node.childNodes).forEach(translateTextNode);
             }
         }
-        function applyLanguage() {
-            const toggle = document.getElementById('language-toggle');
-            if (toggle) toggle.textContent = appLanguage === 'th' ? 'TH / EN' : 'EN / TH';
-            if (appLanguage === 'en') translateTextNode(document.getElementById('app'));
-            else location.reload();
+
+        function updateLanguageButtonUI() {
+            const label = document.getElementById('language-code-label');
+            if (label) {
+                label.textContent = appLanguage === 'en' ? 'EN' : 'TH';
+            }
+            document.documentElement.lang = appLanguage;
         }
+
+        function applyLanguage() {
+            updateLanguageButtonUI();
+            if (appLanguage === 'en') {
+                translateTextNode(document.getElementById('app'));
+            }
+        }
+
         function toggleLanguage() {
             appLanguage = appLanguage === 'th' ? 'en' : 'th';
             localStorage.setItem('mymoneyyy_language', appLanguage);
-            if (appLanguage === 'th') location.reload();
-            else { renderAll(); applyLanguage(); }
+            if (appLanguage === 'th') {
+                location.reload();
+            } else {
+                renderAll();
+                applyLanguage();
+            }
         }
-
 
         function loadDatabase() {
             try {
@@ -796,14 +1097,12 @@
             } catch (e) {
                 console.error("Database load error:", e);
             }
-            // สร้างข้อมูลตัวอย่างเริ่มต้นเพื่อให้เห็นภาพทันที
             const initial = JSON.parse(JSON.stringify(defaultState));
             const now = new Date();
             const ymCurrent = formatYearMonth(now);
             const nextMonthDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
             const ymNext = formatYearMonth(nextMonthDate);
 
-            // ตั้งงบตัวอย่าง 2 เดือนไม่เท่ากันตามโจทย์
             initial.monthlyBudgets[ymCurrent] = {
                 'cat_shopping': 2500,
                 'cat_food': 6000,
@@ -862,7 +1161,7 @@
         }
 
         // ============================================================================
-        // 2. BILLING CYCLE CALCULATION ENGINE (คำนวณวันตัดรอบเดือนอัจฉริยะ)
+        // 2. BILLING CYCLE CALCULATION ENGINE (รองรับทั้งภาษาไทยและอังกฤษ)
         // ============================================================================
         function formatYearMonth(dateObj) {
             const y = dateObj.getFullYear();
@@ -870,16 +1169,13 @@
             return `${y}-${m}`;
         }
 
-        // คำนวณช่วงวันที่ของรอบบิลตาม offset และ billingStartDay
         function getBillingCycleRange(offset = 0) {
             const today = new Date();
             const startDay = parseInt(db.billingStartDay) || 1;
             
-            // หาฐานเดือนปัจจุบันตามวันตัดรอบ
             let baseYear = today.getFullYear();
             let baseMonth = today.getMonth();
 
-            // ถ้าตั้งตัดรอบวันที่ 25-31 และวันนี้ยังไม่ถึงวันตัดรอบของเดือนนี้ ให้ถือว่ายังอยู่ในรอบบิลที่เริ่มจากเดือนที่แล้ว
             if (startDay > 15 && today.getDate() < startDay) {
                 baseMonth -= 1;
             } else if (startDay <= 15 && today.getDate() < startDay) {
@@ -888,12 +1184,10 @@
 
             const targetMonthIndex = baseMonth + offset;
             
-            // วันเริ่มต้นรอบบิล (จัดการกรณีเดือนนั้นมีวันไม่ถึง 31 เช่น ก.พ. หรือ เม.ย.)
             const daysInStartMonth = new Date(baseYear, targetMonthIndex + 1, 0).getDate();
             const actualStartDay = Math.min(startDay, daysInStartMonth);
             const startDate = new Date(baseYear, targetMonthIndex, actualStartDay, 0, 0, 0);
 
-            // วันสิ้นสุดรอบบิล = วันเริ่มต้นของรอบถัดไป ลบ 1 วัน
             const nextMonthIndex = targetMonthIndex + 1;
             const daysInNextMonth = new Date(baseYear, nextMonthIndex + 1, 0).getDate();
             let endDate;
@@ -904,14 +1198,19 @@
                 endDate = new Date(baseYear, nextMonthIndex, nextStartDay - 1, 23, 59, 59);
             }
 
-            // Key ประจำรอบเดือนสำหรับเก็บงบประมาณแยกเดือน
             const periodKey = formatYearMonth(new Date(baseYear, targetMonthIndex, 1));
-            const thaiMonths = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
-            const thaiShortMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+            const isEn = appLanguage === 'en';
+
+            const fullMonths = isEn
+                ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+                : ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+            const shortMonths = isEn
+                ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+                : ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 
             const refDateForName = new Date(baseYear, targetMonthIndex, 1);
-            const periodTitle = `${thaiMonths[refDateForName.getMonth()]} ${refDateForName.getFullYear()}`;
-            const dateRangeStr = `${startDate.getDate()} ${thaiShortMonths[startDate.getMonth()]} - ${endDate.getDate()} ${thaiShortMonths[endDate.getMonth()]}`;
+            const periodTitle = `${fullMonths[refDateForName.getMonth()]} ${refDateForName.getFullYear()}`;
+            const dateRangeStr = `${startDate.getDate()} ${shortMonths[startDate.getMonth()]} - ${endDate.getDate()} ${shortMonths[endDate.getMonth()]}`;
 
             return { startDate, endDate, periodKey, periodTitle, dateRangeStr };
         }
@@ -919,7 +1218,6 @@
         function changeMonthOffset(delta) {
             currentMonthOffset += delta;
             renderAll();
-        if (appLanguage === 'en') applyLanguage();
         }
 
         function selectBudgetMonthByOffset(newOffset) {
@@ -928,7 +1226,7 @@
         }
 
         // ============================================================================
-        // 3. SLIP OCR & APPROVAL QUEUE (อ่านสลิปโอนเงิน & แจ้งเตือน Approve ก่อนบันทึก)
+        // 3. SLIP OCR & APPROVAL QUEUE
         // ============================================================================
         async function handleSlipUpload(event) {
             const file = event.target.files[0];
@@ -937,27 +1235,24 @@
             const loadingEl = document.getElementById('ocr-loading');
             const statusText = document.getElementById('ocr-status-text');
             loadingEl.classList.remove('hidden');
-            statusText.textContent = 'กำลังโหลดรูปภาพสลิปและประมวลผล OCR...';
+            statusText.textContent = appLanguage === 'en' ? 'Loading slip image and running OCR...' : 'กำลังโหลดรูปภาพสลิปและประมวลผล OCR...';
 
             const reader = new FileReader();
             reader.onload = async function(e) {
                 const imageDataUrl = e.target.result;
                 let detectedAmount = 0;
-                let detectedTitle = 'รายการโอนเงินจากสลิป';
+                let detectedTitle = appLanguage === 'en' ? 'Transfer from slip' : 'รายการโอนเงินจากสลิป';
                 let rawText = '';
 
                 try {
-                    // ใช้ Tesseract.js อ่านข้อความภาษาอังกฤษและตัวเลขจากสลิป
-                    statusText.textContent = 'กำลังสกัดตัวเลขยอดเงินจากสลิป...';
+                    statusText.textContent = appLanguage === 'en' ? 'Extracting transfer amount...' : 'กำลังสกัดตัวเลขยอดเงินจากสลิป...';
                     const worker = await Tesseract.createWorker('eng');
                     const ret = await worker.recognize(imageDataUrl);
                     rawText = ret.data.text;
                     await worker.terminate();
 
-                    // ค้นหารูปแบบตัวเลขทศนิยม 2 ตำแหน่ง เช่น 1,250.00 หรือ 350.50
                     const amountMatches = rawText.match(/\b\d{1,3}(?:,\d{3})*\.\d{2}\b/g);
                     if (amountMatches && amountMatches.length > 0) {
-                        // กรองเอาตัวเลขที่น่าจะเป็นยอดเงิน (ไม่เอา 0.00 ค่าธรรมเนียม)
                         const validAmounts = amountMatches
                             .map(s => parseFloat(s.replace(/,/g, '')))
                             .filter(n => n > 0);
@@ -970,7 +1265,7 @@
                 }
 
                 loadingEl.classList.add('hidden');
-                event.target.value = ''; // Reset input
+                event.target.value = '';
 
                 const todayStr = new Date().toISOString().split('T')[0];
                 const newPendingTx = {
@@ -983,21 +1278,19 @@
                     date: todayStr,
                     status: 'pending',
                     slipImage: imageDataUrl,
-                    slipNote: rawText ? `ข้อความที่อ่านได้: ${rawText.substring(0, 80)}...` : 'กรุณาตรวจสอบยอดเงินและกดอนุมัติ'
+                    slipNote: rawText ? `OCR: ${rawText.substring(0, 80)}...` : 'กรุณาตรวจสอบยอดเงินและกดอนุมัติ'
                 };
 
                 db.transactions.unshift(newPendingTx);
                 saveDatabase();
                 renderAll();
 
-                // ส่งแจ้งเตือนและเปิดหน้าจอให้ผู้ใช้ตรวจสอบ Approve ทันที
-                showToast('สแกนสลิปสำเร็จ! กรุณาตรวจสอบและกด Approve รายการ', 'info');
+                showToast(appLanguage === 'en' ? 'Slip scanned! Please review and approve.' : 'สแกนสลิปสำเร็จ! กรุณาตรวจสอบและกด Approve รายการ', 'info');
                 openEditTransactionModal(newPendingTx.id, true);
             };
             reader.readAsDataURL(file);
         }
 
-        // จำลองการดึงสลิปโอนเงินใหม่เข้ามาแจ้งเตือน
         function simulateIncomingSlip() {
             const sampleSlips = [
                 { title: 'โอนพร้อมเพย์ ข้าวมันไก่เจ๊นก', amount: 85, cat: 'cat_food' },
@@ -1032,7 +1325,7 @@
                 tx.status = 'approved';
                 saveDatabase();
                 renderAll();
-                showToast('อนุมัติ (Approve) และบันทึกลงฐานข้อมูลแล้ว!', 'success');
+                showToast(appLanguage === 'en' ? 'Approved and saved!' : 'อนุมัติ (Approve) และบันทึกลงฐานข้อมูลแล้ว!', 'success');
             }
         }
 
@@ -1040,22 +1333,24 @@
             db.transactions = db.transactions.filter(t => t.id !== id);
             saveDatabase();
             renderAll();
-            showToast('ลบรายการเรียบร้อยแล้ว', 'info');
+            showToast(appLanguage === 'en' ? 'Transaction deleted' : 'ลบรายการเรียบร้อยแล้ว', 'info');
         }
 
         // ============================================================================
         // 4. RENDERING UI COMPONENTS
         // ============================================================================
         function renderAll() {
+            updateLanguageButtonUI();
             const cycle = getBillingCycleRange(currentMonthOffset);
+            const isEn = appLanguage === 'en';
             
-            // Update Header & Period Labels
-            document.getElementById('header-cycle-label').textContent = `รอบบิล: ${cycle.dateRangeStr}`;
+            document.getElementById('header-cycle-label').textContent = isEn
+                ? `Billing cycle: ${cycle.dateRangeStr}`
+                : `รอบบิล: ${cycle.dateRangeStr}`;
             document.getElementById('current-period-title').textContent = cycle.periodTitle;
             document.getElementById('current-period-dates').textContent = cycle.dateRangeStr;
             document.getElementById('settings-cycle-preview').textContent = cycle.dateRangeStr;
 
-            // Update Pending Badges
             const pendingCount = db.transactions.filter(t => t.status === 'pending').length;
             const badgeEl = document.getElementById('pending-badge');
             const navDotEl = document.getElementById('nav-pending-dot');
@@ -1075,11 +1370,11 @@
             renderTransactionsList(cycle);
             renderBudgetAndFixed(cycle);
             renderSettings();
-            if (appLanguage === 'en') applyLanguage();
+            if (isEn) applyLanguage();
         }
 
         function renderDashboard(cycle) {
-            // กรองรายการที่ approved ในรอบบิลปัจจุบัน
+            const isEn = appLanguage === 'en';
             const cycleTxs = db.transactions.filter(t => {
                 if (t.status !== 'approved') return false;
                 const d = new Date(t.date + 'T12:00:00');
@@ -1094,9 +1389,10 @@
             document.getElementById('dash-total-income').textContent = formatCurrency(totalIncome);
             document.getElementById('dash-total-expense').textContent = formatCurrency(totalExpense);
 
-            // Render Allocation Buckets (แผนแบ่งเงิน % อัตโนมัติ + เตือนเกินยอด)
             const bucketsContainer = document.getElementById('allocation-buckets-list');
-            bucketsContainer.innerHTML = db.allocations.map(bucket => {
+            const bucketFillColors = ['#A98BEF', '#B9E8A2', '#FCE181', '#9AD7F5', '#F4A8C5'];
+
+            bucketsContainer.innerHTML = db.allocations.map((bucket, idx) => {
                 const allocatedAmount = (totalIncome * bucket.percent) / 100;
                 const usedAmount = cycleTxs
                     .filter(t => t.type === 'expense' && t.bucketId === bucket.id)
@@ -1107,46 +1403,46 @@
                 const isOver = usedAmount > allocatedAmount && allocatedAmount >= 0;
                 const isWarning = !isOver && pctUsed >= 85;
 
-                let statusBadge = `<span class="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-lg">เหลือ ${formatCurrency(remaining)}</span>`;
-                let barColor = bucket.color;
+                const solidDotColor = bucketFillColors[idx % bucketFillColors.length];
+                let statusBadge = `<span class="text-[11px] font-bold bg-[#B9E8A2] border border-[#1E1B24] px-2 py-0.5 rounded-lg">${isEn ? 'Left' : 'เหลือ'} ${formatCurrency(remaining)}</span>`;
+                let barHex = solidDotColor;
 
                 if (isOver) {
-                    statusBadge = `<span class="text-[11px] font-bold text-red-600 bg-red-100 px-2 py-0.5 rounded-lg animate-pulse"><i class="fa-solid fa-triangle-exclamation"></i> เกินงบ ${formatCurrency(Math.abs(remaining))}</span>`;
-                    barColor = 'bg-red-500';
+                    statusBadge = `<span class="text-[11px] font-extrabold bg-[#F26B5B] text-white border border-[#1E1B24] px-2 py-0.5 rounded-lg animate-pulse"><i class="fa-solid fa-triangle-exclamation"></i> ${isEn ? 'Over' : 'เกินงบ'} ${formatCurrency(Math.abs(remaining))}</span>`;
+                    barHex = '#F26B5B';
                 } else if (isWarning) {
-                    statusBadge = `<span class="text-[11px] font-semibold text-amber-600 bg-amber-100 px-2 py-0.5 rounded-lg">ใกล้เต็มงบ (${pctUsed}%)</span>`;
-                    barColor = 'bg-amber-500';
+                    statusBadge = `<span class="text-[11px] font-bold bg-[#FCE181] border border-[#1E1B24] px-2 py-0.5 rounded-lg">${isEn ? 'Near limit' : 'ใกล้เต็มงบ'} (${pctUsed}%)</span>`;
+                    barHex = '#FCE181';
                 }
 
                 return `
-                    <div class="bg-gray-50/80 rounded-2xl p-3.5 border ${isOver ? 'border-red-200 bg-red-50/30' : 'border-gray-100'}">
+                    <div class="bg-[#FFF9EE] rounded-2xl p-3.5 border-2 border-[#1E1B24]">
                         <div class="flex justify-between items-center mb-1.5">
                             <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full ${bucket.color}"></span>
-                                <span class="font-bold text-sm text-gray-800">${bucket.name}</span>
-                                <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">${bucket.percent}%</span>
+                                <span class="w-3 h-3 rounded-full border border-[#1E1B24]" style="background-color:${solidDotColor}"></span>
+                                <span class="font-extrabold text-sm">${bucket.name}</span>
+                                <span class="text-xs font-extrabold bg-[#ECE3FF] border border-[#1E1B24] px-2 py-0.5 rounded-md">${bucket.percent}%</span>
                             </div>
                             ${statusBadge}
                         </div>
-                        <div class="flex justify-between text-xs text-gray-500 mb-1.5">
-                            <span>ใช้ไป: <strong class="text-gray-800">${formatCurrency(usedAmount)}</strong></span>
-                            <span>งบที่แบ่งได้: <strong class="text-gray-800">${formatCurrency(allocatedAmount)}</strong></span>
+                        <div class="flex justify-between text-xs mb-1.5">
+                            <span>${isEn ? 'Spent:' : 'ใช้ไป:'} <strong class="font-extrabold">${formatCurrency(usedAmount)}</strong></span>
+                            <span>${isEn ? 'Allocated:' : 'งบที่แบ่งได้:'} <strong class="font-extrabold">${formatCurrency(allocatedAmount)}</strong></span>
                         </div>
-                        <div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden">
-                            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pctUsed}%"></div>
+                        <div class="w-full h-3 bg-white border-2 border-[#1E1B24] rounded-full overflow-hidden">
+                            <div class="h-full transition-all duration-500" style="width: ${pctUsed}%; background-color:${barHex}"></div>
                         </div>
                     </div>
                 `;
             }).join('');
 
-            // Render Monthly Category Budgets Summary
             const monthBudgets = db.monthlyBudgets[cycle.periodKey] || {};
             const catBudgetContainer = document.getElementById('dash-category-budgets');
             const expenseCats = db.categories.filter(c => c.type === 'expense');
 
             const activeBudgets = expenseCats.filter(c => monthBudgets[c.id] && monthBudgets[c.id] > 0);
             if (activeBudgets.length === 0) {
-                catBudgetContainer.innerHTML = `<p class="text-xs text-gray-400 text-center py-4">ยังไม่ได้ตั้งงบรายหมวดสำหรับเดือนนี้ <button onclick="switchTab('budget')" class="text-indigo-600 underline font-medium">ตั้งงบเลย</button></p>`;
+                catBudgetContainer.innerHTML = `<p class="text-xs text-gray-500 text-center py-4">ยังไม่ได้ตั้งงบรายหมวดสำหรับเดือนนี้ <button onclick="switchTab('budget')" class="font-bold underline">ตั้งงบเลย</button></p>`;
             } else {
                 catBudgetContainer.innerHTML = activeBudgets.map(cat => {
                     const limit = Number(monthBudgets[cat.id]);
@@ -1159,15 +1455,15 @@
                     return `
                         <div>
                             <div class="flex justify-between items-center text-xs mb-1">
-                                <span class="font-semibold text-gray-700 flex items-center gap-1.5">
-                                    <i class="fa-solid ${cat.icon} text-gray-400"></i> ${cat.name}
+                                <span class="font-bold flex items-center gap-1.5">
+                                    <i class="fa-solid ${cat.icon}"></i> ${cat.name}
                                 </span>
-                                <span class="${isOver ? 'text-red-600 font-bold' : 'text-gray-600'}">
-                                    ${formatCurrency(spent)} / ${formatCurrency(limit)} ${isOver ? '(เกินงบ!)' : ''}
+                                <span class="${isOver ? 'text-red-600 font-extrabold' : 'font-semibold'}">
+                                    ${formatCurrency(spent)} / ${formatCurrency(limit)} ${isOver ? (isEn ? '(Over!)' : '(เกินงบ!)') : ''}
                                 </span>
                             </div>
-                            <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
-                                <div class="h-full ${isOver ? 'bg-red-500' : 'bg-indigo-500'} rounded-full" style="width: ${pct}%"></div>
+                            <div class="w-full h-2.5 bg-white border-2 border-[#1E1B24] rounded-full overflow-hidden">
+                                <div class="h-full" style="width: ${pct}%; background-color: ${isOver ? '#F26B5B' : '#A98BEF'}"></div>
                             </div>
                         </div>
                     `;
@@ -1179,7 +1475,6 @@
             const container = document.getElementById('transactions-list');
             
             let list = db.transactions.filter(t => {
-                // ถ้ารออนุมัติ (pending) ให้แสดงเสมอไม่ว่าอยู่หน้าเดือนไหน เพื่อไม่ให้พลาดการกด Approve
                 if (t.status === 'pending') {
                     return currentTxFilter === 'all' || currentTxFilter === 'pending';
                 }
@@ -1196,38 +1491,38 @@
 
             if (list.length === 0) {
                 container.innerHTML = `
-                    <div class="bg-white rounded-3xl p-8 text-center border border-gray-100">
-                        <div class="w-12 h-12 rounded-2xl bg-gray-100 text-gray-400 flex items-center justify-center mx-auto mb-3 text-xl">
+                    <div class="bg-white rounded-3xl p-8 text-center border-2 border-[#1E1B24]">
+                        <div class="w-12 h-12 rounded-2xl bg-[#FCE181] border-2 border-[#1E1B24] flex items-center justify-center mx-auto mb-3 text-xl">
                             <i class="fa-solid fa-inbox"></i>
                         </div>
-                        <p class="text-sm font-semibold text-gray-600">ไม่มีรายการในหมวดนี้</p>
-                        <p class="text-xs text-gray-400 mt-1">กดสแกนสลิปหรือเพิ่มรายการใหม่ได้เลย</p>
+                        <p class="text-sm font-extrabold">ไม่มีรายการในหมวดนี้</p>
+                        <p class="text-xs text-gray-500 mt-1">กดสแกนสลิปหรือเพิ่มรายการใหม่ได้เลย</p>
                     </div>
                 `;
                 return;
             }
 
             container.innerHTML = list.map(tx => {
-                const cat = db.categories.find(c => c.id === tx.categoryId) || { name: 'ทั่วไป', icon: 'fa-tag', color: 'bg-gray-100 text-gray-600' };
+                const cat = db.categories.find(c => c.id === tx.categoryId) || { name: 'ทั่วไป', icon: 'fa-tag', color: 'bg-[#FCE181] text-[#1E1B24]' };
                 const isPending = tx.status === 'pending';
                 const isIncome = tx.type === 'income';
 
                 return `
-                    <div class="bg-white rounded-2xl p-4 shadow-xs border ${isPending ? 'border-amber-300 bg-amber-50/40' : 'border-gray-100'} transition">
+                    <div class="bg-white rounded-2xl p-4 shadow-xs border-2 border-[#1E1B24] ${isPending ? 'bg-[#FFF0BE]' : ''} transition">
                         ${isPending ? `
-                            <div class="flex items-center justify-between bg-amber-100/80 text-amber-900 text-[11px] font-bold px-3 py-1.5 rounded-xl mb-3">
+                            <div class="flex items-center justify-between bg-[#FCE181] border border-[#1E1B24] text-[11px] font-extrabold px-3 py-1.5 rounded-xl mb-3">
                                 <span><i class="fa-solid fa-clock"></i> สลิปรอตรวจสอบ & อนุมัติ (Approve)</span>
                                 <span>${tx.date}</span>
                             </div>
                         ` : ''}
                         <div class="flex items-center justify-between gap-3">
                             <div class="flex items-center gap-3 min-w-0">
-                                <div class="w-11 h-11 rounded-2xl ${cat.color} flex items-center justify-center text-base shrink-0">
+                                <div class="w-11 h-11 rounded-2xl ${cat.color} border-2 border-[#1E1B24] flex items-center justify-center text-base shrink-0">
                                     <i class="fa-solid ${cat.icon}"></i>
                                 </div>
                                 <div class="min-w-0">
-                                    <h4 class="font-bold text-sm text-gray-900 truncate">${tx.title}</h4>
-                                    <div class="flex items-center gap-2 text-[11px] text-gray-400 mt-0.5">
+                                    <h4 class="font-extrabold text-sm truncate">${tx.title}</h4>
+                                    <div class="flex items-center gap-2 text-[11px] text-gray-500 font-semibold mt-0.5">
                                         <span>${cat.name}</span>
                                         <span>•</span>
                                         <span>${tx.date}</span>
@@ -1235,27 +1530,27 @@
                                 </div>
                             </div>
                             <div class="text-right shrink-0">
-                                <p class="font-bold text-base ${isIncome ? 'text-emerald-600' : 'text-rose-600'}">
+                                <p class="font-black text-base ${isIncome ? 'text-emerald-600' : 'text-rose-600'}">
                                     ${isIncome ? '+' : '-'}${formatCurrency(tx.amount)}
                                 </p>
                                 ${!isPending ? `
                                     <div class="flex justify-end gap-2 mt-1">
-                                        <button onclick="openEditTransactionModal('${tx.id}')" class="text-[11px] text-gray-400 hover:text-indigo-600">แก้ไข</button>
-                                        <button onclick="deleteTransaction('${tx.id}')" class="text-[11px] text-gray-400 hover:text-red-500">ลบ</button>
+                                        <button onclick="openEditTransactionModal('${tx.id}')" class="text-[11px] font-bold underline">แก้ไข</button>
+                                        <button onclick="deleteTransaction('${tx.id}')" class="text-[11px] font-bold text-red-600 underline">ลบ</button>
                                     </div>
                                 ` : ''}
                             </div>
                         </div>
 
                         ${isPending ? `
-                            <div class="mt-3 pt-3 border-t border-amber-200/60 flex gap-2">
-                                <button onclick="approveTransaction('${tx.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl shadow-xs transition active:scale-95">
+                            <div class="mt-3 pt-3 border-t-2 border-[#1E1B24] flex gap-2">
+                                <button onclick="approveTransaction('${tx.id}')" class="flex-1 bg-emerald-600 text-xs font-extrabold py-2.5 rounded-xl shadow-[2px_2px_0_#1E1B24] transition">
                                     <i class="fa-solid fa-check"></i> อนุมัติ (Approve)
                                 </button>
-                                <button onclick="openEditTransactionModal('${tx.id}', true)" class="px-3 bg-white border border-gray-300 text-gray-700 text-xs font-semibold py-2.5 rounded-xl hover:bg-gray-50">
+                                <button onclick="openEditTransactionModal('${tx.id}', true)" class="px-3 bg-white border-2 border-[#1E1B24] text-xs font-bold py-2.5 rounded-xl">
                                     แก้ไขก่อน
                                 </button>
-                                <button onclick="deleteTransaction('${tx.id}')" class="px-3 bg-rose-50 text-rose-600 text-xs font-semibold py-2.5 rounded-xl hover:bg-rose-100">
+                                <button onclick="deleteTransaction('${tx.id}')" class="px-3 bg-[#F4A8C5] border-2 border-[#1E1B24] text-xs font-bold py-2.5 rounded-xl">
                                     ปฏิเสธ
                                 </button>
                             </div>
@@ -1266,25 +1561,25 @@
         }
 
         function renderBudgetAndFixed(cycle) {
-            // 0. Populate Month & Year Dropdown Selector (-6 เดือนย้อนหลัง ถึง +18 เดือนล่วงหน้า)
+            const isEn = appLanguage === 'en';
             const monthSelector = document.getElementById('budget-month-selector');
             if (monthSelector) {
                 let optionsHtml = '';
                 for (let offset = -6; offset <= 18; offset++) {
                     const c = getBillingCycleRange(offset);
                     const hasCustomBudget = db.monthlyBudgets[c.periodKey] && Object.values(db.monthlyBudgets[c.periodKey]).some(v => v > 0);
-                    const tag = offset === 0 ? ' (รอบปัจจุบัน)' : (hasCustomBudget ? ' ✓ ตั้งงบแล้ว' : '');
+                    const tag = offset === 0
+                        ? (isEn ? ' (Current)' : ' (รอบปัจจุบัน)')
+                        : (hasCustomBudget ? (isEn ? ' ✓ Set' : ' ✓ ตั้งงบแล้ว') : '');
                     optionsHtml += `<option value="${offset}" ${offset === currentMonthOffset ? 'selected' : ''}>${c.periodTitle} (${c.dateRangeStr})${tag}</option>`;
                 }
                 monthSelector.innerHTML = optionsHtml;
             }
 
-            // 1. Monthly Budget Editor (ตั้งงบแต่ละเดือนไม่เท่ากันได้)
             const monthBudgets = db.monthlyBudgets[cycle.periodKey] || {};
             const expenseCats = db.categories.filter(c => c.type === 'expense');
             const editorContainer = document.getElementById('monthly-budget-editor-list');
 
-            // คำนวณยอดงบประมาณรวมทั้งหมดของเดือนที่เลือก
             const totalMonthlyBudget = expenseCats.reduce((sum, cat) => sum + (Number(monthBudgets[cat.id]) || 0), 0);
             const totalSummaryEl = document.getElementById('budget-month-total-summary');
             if (totalSummaryEl) {
@@ -1294,92 +1589,93 @@
             editorContainer.innerHTML = expenseCats.map(cat => {
                 const val = monthBudgets[cat.id] || '';
                 return `
-                    <div class="flex items-center justify-between gap-3 bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                    <div class="flex items-center justify-between gap-3 bg-[#FFF9EE] p-3 rounded-2xl border-2 border-[#1E1B24]">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-xl ${cat.color} flex items-center justify-center text-sm">
+                            <div class="w-9 h-9 rounded-xl ${cat.color} border-2 border-[#1E1B24] flex items-center justify-center text-sm">
                                 <i class="fa-solid ${cat.icon}"></i>
                             </div>
-                            <span class="text-sm font-semibold text-gray-800">${cat.name}</span>
+                            <span class="text-sm font-bold">${cat.name}</span>
                         </div>
                         <div class="relative w-32">
-                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-gray-400">฿</span>
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold">฿</span>
                             <input type="number" value="${val}" placeholder="0" 
                                 onchange="updateMonthlyCategoryBudget('${cycle.periodKey}', '${cat.id}', this.value)"
-                                class="w-full bg-white border border-gray-200 rounded-xl pl-7 pr-3 py-2 text-right text-sm font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                class="w-full rounded-xl pl-7 pr-3 py-2 text-right text-sm font-black">
                         </div>
                     </div>
                 `;
             }).join('');
 
-            // 2. Fixed Income List
             const fixedIncContainer = document.getElementById('fixed-income-list');
             const fixedIncomes = db.fixedItems.filter(f => f.type === 'income');
             fixedIncContainer.innerHTML = fixedIncomes.length === 0 
-                ? `<p class="text-xs text-gray-400 text-center py-2">ยังไม่มีฟิครายรับประจำ</p>`
+                ? `<p class="text-xs text-gray-500 text-center py-2">ยังไม่มีฟิครายรับประจำ</p>`
                 : fixedIncomes.map(item => `
-                    <div class="flex items-center justify-between bg-emerald-50/50 border border-emerald-100 p-3 rounded-2xl">
+                    <div class="flex items-center justify-between bg-emerald-50/50 border-2 border-[#1E1B24] p-3 rounded-2xl">
                         <div>
-                            <p class="text-sm font-bold text-gray-800">${item.title}</p>
-                            <p class="text-xs text-emerald-700 font-semibold">+${formatCurrency(item.amount)} / เดือน</p>
+                            <p class="text-sm font-extrabold">${item.title}</p>
+                            <p class="text-xs text-emerald-700 font-bold">+${formatCurrency(item.amount)} / เดือน</p>
                         </div>
-                        <button onclick="deleteFixedItem('${item.id}')" class="w-8 h-8 rounded-xl bg-white text-gray-400 hover:text-red-500 flex items-center justify-center shadow-2xs">
-                            <i class="fa-solid fa-trash-can text-xs"></i>
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openFixedModal('${item.type}', '${item.id}')" title="แก้ไข" aria-label="แก้ไข" class="w-9 h-9 rounded-xl bg-white border-2 border-[#1E1B24] flex items-center justify-center transition"><i class="fa-solid fa-pen-to-square"></i></button>
+                            <button onclick="deleteFixedItem('${item.id}')" title="ลบ" aria-label="ลบ" class="w-9 h-9 rounded-xl bg-[#F26B5B] text-white border-2 border-[#1E1B24] flex items-center justify-center transition"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
                     </div>
                 `).join('');
 
-            // 3. Fixed Expense List
             const fixedExpContainer = document.getElementById('fixed-expense-list');
             const fixedExpenses = db.fixedItems.filter(f => f.type === 'expense');
             fixedExpContainer.innerHTML = fixedExpenses.length === 0
-                ? `<p class="text-xs text-gray-400 text-center py-2">ยังไม่มีฟิคค่าใช้จ่ายประจำ</p>`
+                ? `<p class="text-xs text-gray-500 text-center py-2">ยังไม่มีฟิคค่าใช้จ่ายประจำ</p>`
                 : fixedExpenses.map(item => `
-                    <div class="flex items-center justify-between bg-rose-50/50 border border-rose-100 p-3 rounded-2xl">
+                    <div class="flex items-center justify-between bg-rose-50/50 border-2 border-[#1E1B24] p-3 rounded-2xl">
                         <div>
-                            <p class="text-sm font-bold text-gray-800">${item.title}</p>
-                            <p class="text-xs text-rose-700 font-semibold">-${formatCurrency(item.amount)} / เดือน</p>
+                            <p class="text-sm font-extrabold">${item.title}</p>
+                            <p class="text-xs text-rose-600 font-bold">-${formatCurrency(item.amount)} / เดือน</p>
                         </div>
-                        <button onclick="deleteFixedItem('${item.id}')" class="w-8 h-8 rounded-xl bg-white text-gray-400 hover:text-red-500 flex items-center justify-center shadow-2xs">
-                            <i class="fa-solid fa-trash-can text-xs"></i>
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openFixedModal('${item.type}', '${item.id}')" title="แก้ไข" aria-label="แก้ไข" class="w-9 h-9 rounded-xl bg-white border-2 border-[#1E1B24] flex items-center justify-center transition"><i class="fa-solid fa-pen-to-square"></i></button>
+                            <button onclick="deleteFixedItem('${item.id}')" title="ลบ" aria-label="ลบ" class="w-9 h-9 rounded-xl bg-[#F26B5B] text-white border-2 border-[#1E1B24] flex items-center justify-center transition"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
                     </div>
                 `).join('');
         }
 
         function renderSettings() {
-            // Populate Billing Start Day Select
+            const isEn = appLanguage === 'en';
             const daySelect = document.getElementById('billing-start-day');
-            if (daySelect.options.length === 0) {
-                for (let i = 1; i <= 31; i++) {
-                    const opt = document.createElement('option');
-                    opt.value = i;
-                    opt.textContent = i === 1 ? 'วันที่ 1 ของทุกเดือน (ตามปฏิทิน)' : `วันที่ ${i} ของทุกเดือน`;
-                    daySelect.appendChild(opt);
-                }
+            daySelect.innerHTML = '';
+            for (let i = 1; i <= 31; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = isEn
+                    ? (i === 1 ? 'Day 1 of every month (Calendar)' : `Day ${i} of every month`)
+                    : (i === 1 ? 'วันที่ 1 ของทุกเดือน (ตามปฏิทิน)' : `วันที่ ${i} ของทุกเดือน`);
+                daySelect.appendChild(opt);
             }
             daySelect.value = db.billingStartDay;
 
-            // Render Categories
             const catContainer = document.getElementById('categories-list');
             catContainer.innerHTML = db.categories.map(cat => `
-                <div class="flex items-center justify-between bg-gray-50 border border-gray-100 p-2.5 rounded-2xl">
+                <div class="flex items-center justify-between bg-[#FFF9EE] border-2 border-[#1E1B24] p-2.5 rounded-2xl">
                     <div class="flex items-center gap-2 min-w-0">
-                        <div class="w-8 h-8 rounded-xl ${cat.color} flex items-center justify-center text-xs shrink-0">
+                        <div class="w-8 h-8 rounded-xl ${cat.color} border border-[#1E1B24] flex items-center justify-center text-xs shrink-0">
                             <i class="fa-solid ${cat.icon}"></i>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-xs font-bold text-gray-800 truncate">${cat.name}</p>
-                            <p class="text-[10px] ${cat.type === 'income' ? 'text-emerald-600' : 'text-rose-500'}">${cat.type === 'income' ? 'รายรับ' : 'รายจ่าย'}</p>
+                            <p class="text-xs font-extrabold truncate">${cat.name}</p>
+                            <p class="text-[10px] font-bold ${cat.type === 'income' ? 'text-emerald-700' : 'text-rose-600'}">${cat.type === 'income' ? 'รายรับ' : 'รายจ่าย'}</p>
                         </div>
                     </div>
-                    <button onclick="deleteCategory('${cat.id}')" class="text-gray-400 hover:text-red-500 px-1.5">
+                    <button onclick="deleteCategory('${cat.id}')" class="hover:text-red-600 px-1.5">
                         <i class="fa-solid fa-xmark text-xs"></i>
                     </button>
                 </div>
             `).join('');
 
-            // Update DB Record Count
-            document.getElementById('db-total-records').textContent = `${db.transactions.length} รายการ`;
+            document.getElementById('db-total-records').textContent = isEn
+                ? `${db.transactions.length} records`
+                : `${db.transactions.length} รายการ`;
         }
 
         // ============================================================================
@@ -1389,14 +1685,12 @@
             ['dashboard', 'transactions', 'budget', 'settings'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.add('hidden');
                 const navBtn = document.getElementById(`nav-${t}`);
-                navBtn.classList.remove('text-indigo-600', 'font-semibold');
-                navBtn.classList.add('text-gray-400');
+                navBtn.classList.remove('text-indigo-600', 'font-bold');
             });
 
             document.getElementById(`tab-${tabName}`).classList.remove('hidden');
             const activeNav = document.getElementById(`nav-${tabName}`);
-            activeNav.classList.remove('text-gray-400');
-            activeNav.classList.add('text-indigo-600', 'font-semibold');
+            activeNav.classList.add('text-indigo-600', 'font-bold');
         }
 
         function setTxFilter(filter) {
@@ -1404,12 +1698,13 @@
             ['all', 'pending', 'income', 'expense'].forEach(f => {
                 const btn = document.getElementById(`filter-btn-${f}`);
                 if (f === filter) {
-                    btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shrink-0 transition';
+                    btn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 shrink-0 transition';
                 } else {
-                    btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-white text-gray-600 border border-gray-200 shrink-0 transition flex items-center gap-1.5';
+                    btn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-white border-2 border-[#1E1B24] shrink-0 transition flex items-center gap-1.5';
                 }
             });
             renderTransactionsList(getBillingCycleRange(currentMonthOffset));
+            if (appLanguage === 'en') applyLanguage();
         }
 
         function updateMonthlyCategoryBudget(periodKey, catId, amount) {
@@ -1419,7 +1714,7 @@
             db.monthlyBudgets[periodKey][catId] = parseFloat(amount) || 0;
             saveDatabase();
             renderAll();
-            showToast('บันทึกงบประมาณประจำเดือนเรียบร้อย', 'success');
+            showToast(appLanguage === 'en' ? 'Monthly budget saved' : 'บันทึกงบประมาณประจำเดือนเรียบร้อย', 'success');
         }
 
         function copyPreviousMonthBudgets() {
@@ -1428,23 +1723,21 @@
             const prevBudgets = db.monthlyBudgets[prevCycle.periodKey];
 
             if (!prevBudgets || Object.keys(prevBudgets).length === 0) {
-                showToast('ไม่พบข้อมูลตั้งงบของเดือนก่อนหน้า', 'warning');
+                showToast(appLanguage === 'en' ? 'No budget found for previous month' : 'ไม่พบข้อมูลตั้งงบของเดือนก่อนหน้า', 'warning');
                 return;
             }
             db.monthlyBudgets[currentCycle.periodKey] = { ...prevBudgets };
             saveDatabase();
             renderAll();
-            showToast(`คัดลอกงบจาก ${prevCycle.periodTitle} เรียบร้อยแล้ว`, 'success');
+            showToast(appLanguage === 'en' ? `Copied budget from ${prevCycle.periodTitle}` : `คัดลอกงบจาก ${prevCycle.periodTitle} เรียบร้อยแล้ว`, 'success');
         }
 
         function applyFixedItemsForCurrentMonth() {
             const cycle = getBillingCycleRange(currentMonthOffset);
-            // ใช้วันที่เริ่มต้นของรอบบิลเป็นวันที่ลงรายการ
             const targetDateStr = cycle.startDate.toISOString().split('T')[0];
 
             let addedCount = 0;
             db.fixedItems.forEach(fixed => {
-                // เช็กว่าดึงรายการฟิคนี้ในรอบบิลนี้ไปหรือยัง
                 const alreadyExists = db.transactions.some(t => {
                     const d = new Date(t.date + 'T12:00:00');
                     return d >= cycle.startDate && d <= cycle.endDate && t.fixedSourceId === fixed.id;
@@ -1469,14 +1762,14 @@
             saveDatabase();
             renderAll();
             if (addedCount > 0) {
-                showToast(`ดึงรายการฟิครายรับ-รายจ่ายประจำเดือนสำเร็จ (${addedCount} รายการ)`, 'success');
+                showToast(appLanguage === 'en' ? `Loaded ${addedCount} fixed items` : `ดึงรายการฟิครายรับ-รายจ่ายประจำเดือนสำเร็จ (${addedCount} รายการ)`, 'success');
             } else {
-                showToast('รายการฟิคประจำเดือนนี้ถูกดึงครบแล้ว', 'info');
+                showToast(appLanguage === 'en' ? 'All fixed items already loaded' : 'รายการฟิคประจำเดือนนี้ถูกดึงครบแล้ว', 'info');
             }
         }
 
         // ============================================================================
-        // 6. MODAL MANAGEMENT (Transaction, Allocation, Fixed, Category)
+        // 6. MODAL MANAGEMENT
         // ============================================================================
         function closeModal(modalId) {
             document.getElementById(modalId).classList.add('hidden');
@@ -1500,27 +1793,27 @@
             const bucketWrap = document.getElementById('tx-bucket-wrapper');
 
             if (type === 'expense') {
-                btnExp.className = 'py-2.5 rounded-xl text-sm font-bold bg-rose-500 text-white shadow-xs transition';
-                btnInc.className = 'py-2.5 rounded-xl text-sm font-bold text-gray-600 transition';
+                btnExp.className = 'py-2.5 rounded-xl text-sm font-extrabold bg-rose-500 text-white transition';
+                btnInc.className = 'py-2.5 rounded-xl text-sm font-bold transition';
                 bucketWrap.classList.remove('hidden');
             } else {
-                btnInc.className = 'py-2.5 rounded-xl text-sm font-bold bg-emerald-500 text-white shadow-xs transition';
-                btnExp.className = 'py-2.5 rounded-xl text-sm font-bold text-gray-600 transition';
+                btnInc.className = 'py-2.5 rounded-xl text-sm font-extrabold bg-emerald-500 transition';
+                btnExp.className = 'py-2.5 rounded-xl text-sm font-bold transition';
                 bucketWrap.classList.add('hidden');
             }
             populateCategorySelect('tx-category', type);
         }
 
         function openAddTransactionModal() {
-            document.getElementById('tx-modal-title').textContent = 'จดรายการใหม่';
+            document.getElementById('tx-modal-title').textContent = appLanguage === 'en' ? 'New Transaction' : 'จดรายการใหม่';
             document.getElementById('tx-id').value = '';
             document.getElementById('tx-status').value = 'approved';
             document.getElementById('tx-amount').value = '';
             document.getElementById('tx-title').value = '';
             document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
             document.getElementById('tx-slip-preview-box').classList.add('hidden');
-            document.getElementById('tx-submit-btn').textContent = 'บันทึกรายการ';
-            document.getElementById('tx-submit-btn').className = 'flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-2xl shadow-md transition';
+            document.getElementById('tx-submit-btn').textContent = appLanguage === 'en' ? 'Save transaction' : 'บันทึกรายการ';
+            document.getElementById('tx-submit-btn').className = 'flex-1 bg-indigo-600 font-extrabold py-3.5 rounded-2xl shadow-[3px_3px_0_#1E1B24] transition';
 
             setTxFormType('expense');
             populateBucketSelect('tx-bucket');
@@ -1563,10 +1856,10 @@
             const submitBtn = document.getElementById('tx-submit-btn');
             if (isApproving) {
                 submitBtn.innerHTML = '<i class="fa-solid fa-check-circle"></i> อนุมัติและบันทึก (Approve)';
-                submitBtn.className = 'flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-2xl shadow-md transition';
+                submitBtn.className = 'flex-1 bg-emerald-600 font-extrabold py-3.5 rounded-2xl shadow-[3px_3px_0_#1E1B24] transition';
             } else {
                 submitBtn.textContent = 'บันทึกการแก้ไข';
-                submitBtn.className = 'flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-2xl shadow-md transition';
+                submitBtn.className = 'flex-1 bg-indigo-600 font-extrabold py-3.5 rounded-2xl shadow-[3px_3px_0_#1E1B24] transition';
             }
 
             document.getElementById('modal-transaction').classList.remove('hidden');
@@ -1605,7 +1898,6 @@
             renderAll();
         }
 
-        // Allocation Modal
         function openAllocationModal() {
             renderAllocationEditor();
             document.getElementById('modal-allocation').classList.remove('hidden');
@@ -1614,23 +1906,23 @@
         function renderAllocationEditor() {
             const container = document.getElementById('allocation-form-list');
             container.innerHTML = db.allocations.map((b, idx) => `
-                <div class="flex items-center gap-2 bg-gray-50 p-3 rounded-2xl border border-gray-100">
-                    <input type="text" id="alloc-name-${idx}" value="${b.name.replace(/"/g, '&quot;')}" placeholder="ชื่อก้อนเงิน"
-                        class="min-w-0 flex-1 bg-white border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold">
+                <div class="flex items-center gap-2 bg-[#FFF9EE] p-3 rounded-2xl border-2 border-[#1E1B24]">
+                    <input type="text" id="alloc-name-${idx}" value="${b.name.replace(/"/g, '"')}" placeholder="ชื่อก้อนเงิน"
+                        class="min-w-0 flex-1 rounded-xl px-3 py-2 text-sm font-bold">
                     <div class="relative w-[82px] shrink-0">
                         <input type="number" min="0" max="100" step="1" id="alloc-pct-${idx}" value="${b.percent}"
-                            oninput="recalcAllocationTotal()" class="w-full bg-white border border-gray-200 rounded-xl pl-2 pr-7 py-2 text-right text-sm font-bold">
-                        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500">%</span>
+                            oninput="recalcAllocationTotal()" class="w-full rounded-xl pl-2 pr-7 py-2 text-right text-sm font-black">
+                        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold">%</span>
                     </div>
                     <button type="button" onclick="removeAllocationRow(${idx})" aria-label="Remove allocation"
-                        class="w-8 h-8 shrink-0 rounded-lg text-[#DB382D] hover:bg-red-50"><i class="fa-solid fa-trash-can"></i></button>
+                        class="w-8 h-8 shrink-0 rounded-lg bg-[#F26B5B] text-white border border-[#1E1B24]"><i class="fa-solid fa-trash-can"></i></button>
                 </div>
             `).join('');
             recalcAllocationTotal();
         }
 
         function addAllocationRow() {
-            const palette = ['bg-indigo-500','bg-emerald-500','bg-amber-500','bg-rose-500','bg-sky-500','bg-purple-500'];
+            const palette = ['bg-[#A98BEF]','bg-[#B9E8A2]','bg-[#FCE181]','bg-[#9AD7F5]','bg-[#F4A8C5]'];
             db.allocations.push({
                 id: 'bucket_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
                 name: 'ก้อนเงินใหม่',
@@ -1647,7 +1939,6 @@
             }
             const removed = db.allocations[index];
             db.allocations.splice(index, 1);
-            // Clear references to the removed bucket so they do not point to a missing allocation.
             db.transactions.forEach(tx => { if (tx.bucketId === removed.id) tx.bucketId = db.allocations[0]?.id || ''; });
             db.fixedItems.forEach(item => { if (item.bucketId === removed.id) item.bucketId = db.allocations[0]?.id || ''; });
             renderAllocationEditor();
@@ -1661,7 +1952,7 @@
             });
             const el = document.getElementById('allocation-total-percent');
             el.textContent = `${sum}%`;
-            el.className = sum === 100 ? 'text-sm font-bold text-[#8DAC50]' : 'text-sm font-bold text-[#DB382D]';
+            el.className = sum === 100 ? 'text-sm font-black text-emerald-700' : 'text-sm font-black text-red-600';
         }
 
         function saveAllocationSettings() {
@@ -1689,14 +1980,19 @@
             showToast('บันทึกสัดส่วนแผนการแบ่งเงินเรียบร้อย', 'success');
         }
 
-        // Fixed Income/Expense Modal
-        function openFixedModal(type) {
+        function openFixedModal(type, id = '') {
+            const item = id ? db.fixedItems.find(f => f.id === id) : null;
             document.getElementById('fixed-type').value = type;
-            document.getElementById('fixed-modal-title').textContent = type === 'income' ? 'เพิ่มฟิครายรับต่อเดือน' : 'เพิ่มฟิคค่าใช้จ่ายต่อเดือน';
-            document.getElementById('fixed-title').value = '';
-            document.getElementById('fixed-amount').value = '';
+            document.getElementById('fixed-id').value = id || '';
+            document.getElementById('fixed-modal-title').textContent = item ? 'แก้ไขรายการประจำเดือน' : (type === 'income' ? 'เพิ่มฟิครายรับต่อเดือน' : 'เพิ่มฟิคค่าใช้จ่ายต่อเดือน');
+            document.getElementById('fixed-title').value = item?.title || '';
+            document.getElementById('fixed-amount').value = item?.amount ?? '';
             populateCategorySelect('fixed-category', type);
             populateBucketSelect('fixed-bucket');
+            if (item) {
+                document.getElementById('fixed-category').value = item.categoryId || '';
+                document.getElementById('fixed-bucket').value = item.bucketId || db.allocations[0]?.id || '';
+            }
             document.getElementById('fixed-bucket-box').classList.toggle('hidden', type === 'income');
             document.getElementById('modal-fixed').classList.remove('hidden');
         }
@@ -1704,19 +2000,25 @@
         function saveFixedItem(e) {
             e.preventDefault();
             const type = document.getElementById('fixed-type').value;
+            const id = document.getElementById('fixed-id').value;
             const title = document.getElementById('fixed-title').value.trim();
             const amount = parseFloat(document.getElementById('fixed-amount').value);
             const categoryId = document.getElementById('fixed-category').value;
             const bucketId = document.getElementById('fixed-bucket').value;
-
-            db.fixedItems.push({
-                id: 'fix_' + Date.now(),
-                type, title, amount, categoryId, bucketId
-            });
+            if (!title || !Number.isFinite(amount) || amount < 0) {
+                showToast('กรุณาตรวจสอบชื่อรายการและจำนวนเงิน', 'error');
+                return;
+            }
+            if (id) {
+                const index = db.fixedItems.findIndex(f => f.id === id);
+                if (index >= 0) db.fixedItems[index] = { ...db.fixedItems[index], type, title, amount, categoryId, bucketId };
+            } else {
+                db.fixedItems.push({ id: 'fix_' + Date.now(), type, title, amount, categoryId, bucketId });
+            }
             saveDatabase();
             closeModal('modal-fixed');
             renderAll();
-            showToast('เพิ่มรายการฟิคประจำเดือนสำเร็จ', 'success');
+            showToast(id ? 'แก้ไขรายการประจำเรียบร้อย' : 'เพิ่มรายการฟิคประจำเดือนสำเร็จ', 'success');
         }
 
         function deleteFixedItem(id) {
@@ -1726,7 +2028,6 @@
             showToast('ลบรายการฟิคแล้ว', 'info');
         }
 
-        // Category Modal
         function openCategoryModal() {
             document.getElementById('cat-name').value = '';
             document.getElementById('modal-category').classList.remove('hidden');
@@ -1737,7 +2038,7 @@
             const type = document.getElementById('cat-type').value;
             const name = document.getElementById('cat-name').value.trim();
             const icon = document.getElementById('cat-icon').value;
-            const color = type === 'income' ? 'bg-emerald-100 text-emerald-600' : 'bg-indigo-100 text-indigo-600';
+            const color = type === 'income' ? 'bg-[#B9E8A2] text-[#1E1B24]' : 'bg-[#A98BEF] text-[#1E1B24]';
 
             db.categories.push({
                 id: 'cat_' + Date.now(),
@@ -1768,7 +2069,7 @@
         }
 
         // ============================================================================
-        // 7. EXPORT CSV (EXCEL / GOOGLE SHEETS) & JSON BACKUP
+        // 7. EXPORT CSV & JSON BACKUP
         // ============================================================================
         function exportToCSV() {
             if (db.transactions.length === 0) {
@@ -1776,7 +2077,6 @@
                 return;
             }
 
-            // ใส่ UTF-8 BOM (\uFEFF) เพื่อให้ Excel เปิดภาษาไทยไม่เพี้ยน
             let csvContent = "\uFEFFวันที่,ประเภท,ชื่อรายการ,หมวดหมู่,ก้อนเงินจัดสรร,จำนวนเงิน (บาท),สถานะ\n";
 
             db.transactions.forEach(t => {
@@ -1839,7 +2139,7 @@
         }
 
         // ============================================================================
-        // 8. UTILITIES (Formatting & Custom Toast Notifications)
+        // 8. UTILITIES
         // ============================================================================
         function formatCurrency(num) {
             return '฿' + Number(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
@@ -1850,13 +2150,13 @@
             const toast = document.createElement('div');
             
             const colors = {
-                success: 'bg-emerald-600 text-white',
-                error: 'bg-red-600 text-white',
-                warning: 'bg-amber-500 text-white',
-                info: 'bg-gray-900 text-white'
+                success: 'bg-[#B9E8A2] text-[#1E1B24]',
+                error: 'bg-[#F26B5B] text-white',
+                warning: 'bg-[#FCE181] text-[#1E1B24]',
+                info: 'bg-[#1E1B24] text-white'
             };
 
-            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center justify-between gap-2 transition-all duration-300 transform translate-y-0 opacity-100`;
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl border-2 border-[#1E1B24] shadow-[3px_3px_0_#1E1B24] text-xs font-extrabold flex items-center justify-between gap-2 transition-all duration-300 transform translate-y-0 opacity-100`;
             toast.innerHTML = `<span>${message}</span>`;
 
             container.appendChild(toast);
@@ -1866,7 +2166,6 @@
             }, 3200);
         }
 
-        // เริ่มต้นแอปเมื่อโหลดหน้าเว็บเสร็จ
         window.onload = function() {
             renderAll();
         };
